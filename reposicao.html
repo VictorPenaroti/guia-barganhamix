@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A cada 15 dias, use as vendas dos últimos dois meses e os estoques dos galpões para decidir o que transferir ou comprar.">
+  <title>Reposição Jacareí → SP | Guia BarganhaMix</title>
+  <link rel="icon" type="image/png" href="imagens/favicon.png">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="tutoriais.css">
+  <script src="imagem.js" defer></script>
+</head>
+<body class="guide-page tutorial-page tone-estoque">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html"><span class="book-mark" aria-hidden="true"><span></span></span><span>Guia BarganhaMix</span></a>
+      <details class="tutorial-nav">
+        <summary>Tutoriais</summary>
+        <nav aria-label="Tutoriais">
+          <ul class="nav-list">
+            <li><a href="pedidos.html">Pedidos do dia a dia</a></li>
+            <li><a href="envio-proprio.html">Envio próprio</a></li>
+            <li><a href="full-shopee.html">Envio Full Shopee</a></li>
+            <li><a href="atendimento.html">Atendimento e chatbot</a></li>
+            <li><a href="reposicao.html" aria-current="page">Reposição Jacareí → SP</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main class="shell tutorial-main" id="conteudo" tabindex="-1">
+    <header class="tutorial-heading">
+      <a class="tutorial-back" href="index.html">Manual de operações</a>
+      <div class="tutorial-title">
+        <span class="tutorial-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m12 3 9 4.5v9L12 21l-9-4.5v-9L12 3Zm-9 4.5 9 4.5 9-4.5M12 12v9M7.5 5.25l9 4.5"/></svg></span>
+        <h1>Reposição Jacareí → SP</h1>
+      </div>
+      <section class="tutorial-purpose" aria-labelledby="quando-usar">
+        <h2 id="quando-usar">Quando usar</h2>
+        <p>A cada 15 dias, use as vendas dos últimos dois meses e os estoques dos galpões para decidir o que transferir ou comprar.</p>
+      </section>
+      <div class="tutorial-tags">
+        <span class="procedure-tag tag-tiny">Tiny</span>
+        <span class="procedure-tag tag-neutral">Planilha Envio SP</span>
+        <span class="tutorial-location">SP e Jacareí</span>
+      </div>
+    </header>
+    <nav class="tutorial-jump" aria-label="Nesta página">
+      <a href="#passo-a-passo">Passo a passo</a>
+      <a href="#fluxograma">Fluxograma</a>
+      <a href="#quem-chamar">Quem chamar</a>
+    </nav>
+    <div class="tutorial-layout">
+      <section class="tutorial-steps" aria-labelledby="passo-a-passo">
+        <h2 id="passo-a-passo" tabindex="-1">Passo a passo</h2>
+        <div class="steps">
+          <details class="step" name="passos" open>
+            <summary><span class="step-number">1</span><span>Gere os relatórios de vendas no Tiny</span></summary>
+            <div class="step-body" id="relatorios-vendas"><p>Abra <strong>Vendas → Relatório → Geral → Vendas</strong>. Escolha <strong>Intervalo</strong>, informe o período de dois meses até hoje e selecione <strong>Agrupar por → Produtos</strong>.</p><p>Em <strong>Opções avançadas</strong>, selecione um marcador de saída de SP por vez, gere o relatório e salve os arquivos na mesma pasta. Use os marcadores confirmados para o ciclo.</p></div>
+          </details>
+          <details class="step" name="passos">
+            <summary><span class="step-number">2</span><span>Gere os dois inventários no mesmo dia</span></summary>
+            <div class="step-body" id="inventarios"><p>Abra <strong>Suprimentos → Controle de estoque → Inventário de estoque → Gerar inventário</strong>. Gere o inventário para <strong>Estoque SP</strong> e repita para o depósito de <strong>Jacareí</strong> no mesmo dia.</p></div>
+          </details>
+          <details class="step" name="passos">
+            <summary><span class="step-number">3</span><span>Atualize as três bases da planilha Envio SP</span></summary>
+            <div class="step-body" id="bases-planilha"><p>Substitua os dados antigos nas abas de vendas, estoque de SP e estoque de Jacareí. Na base de vendas, cole os relatórios um abaixo do outro, com <strong>um único cabeçalho</strong> no topo. Preserve as abas e as fórmulas do modelo.</p></div>
+          </details>
+          <details class="step" name="passos">
+            <summary><span class="step-number">4</span><span>Confira os dados</span></summary>
+            <div class="step-body" id="conferir-dados"><ul><li>Todos os registros precisam ter SKU.</li><li>As quantidades precisam estar em formato numérico.</li><li>Revise duplicações indevidas de SKU nas bases de estoque.</li><li>Na base de vendas, compare o total de linhas de dados com a soma dos relatórios. Exclua cabeçalhos dessa contagem e remova linhas em branco e cabeçalhos repetidos.</li></ul></div>
+          </details>
+          <details class="step" name="passos">
+            <summary><span class="step-number">5</span><span>Identifique a necessidade de SP</span></summary>
+            <div class="step-body" id="calcular-necessidade"><p class="formula"><strong>Necessidade</strong> = vendas dos últimos dois meses − estoque SP</p><p>Separe os SKUs com resultado maior que zero. Dentro desse grupo, comece pelos itens com <strong>0 a 5 unidades em SP</strong>.</p></div>
+          </details>
+          <details class="step" name="passos">
+            <summary><span class="step-number">6</span><span>Compare com o estoque de Jacareí</span></summary>
+            <div class="step-body" id="comparar-estoque"><ul><li><strong>Cobre tudo:</strong> peça a quantidade necessária a Jacareí.</li><li><strong>Cobre uma parte:</strong> peça a quantidade disponível e coloque o saldo na lista de compras.</li><li><strong>Está zerado:</strong> coloque toda a necessidade na lista de compras.</li></ul></div>
+          </details>
+          <details class="step" name="passos">
+            <summary><span class="step-number">7</span><span>Envie a lista de transferência</span></summary>
+            <div class="step-body" id="lista-transferencia"><p>Inclua <strong>SKU, Necessidade, Estoque SP, Estoque Jacareí e Quantidade a enviar</strong>. Ordene por menor estoque em SP e, em caso de empate, por maior necessidade. Confira se a quantidade pedida cabe no estoque de Jacareí e mantenha a lista de compras separada.</p><blockquote>Bom dia! Segue a lista de reposição para o galpão de SP, com SKU e quantidade por item. Por favor, priorizem os itens com estoque zerado ou baixo e avisem se encontrarem alguma divergência no estoque.</blockquote></div>
+          </details>
+        </div>
+      </section>
+      <aside class="tutorial-reference" aria-label="Referências do tutorial">
+        <section class="reference-card" aria-labelledby="fluxograma">
+          <h2 id="fluxograma" tabindex="-1">Fluxograma</h2>
+          <ol class="flow-list">
+            <li><a href="#relatorios-vendas">Gerar relatórios de vendas</a></li>
+            <li><a href="#inventarios">Gerar os inventários</a></li>
+            <li><span>Atualizar e conferir os dados</span><ul class="flow-branches"><li><a href="#bases-planilha">Atualizar bases</a></li><li><a href="#conferir-dados">Conferir dados</a></li></ul></li>
+            <li><span>Calcular e comparar</span><ul class="flow-branches"><li><a href="#calcular-necessidade">Necessidade de SP</a></li><li><a href="#comparar-estoque">Estoque de Jacareí</a></li></ul></li>
+            <li><a href="#lista-transferencia">Enviar a lista de transferência</a></li>
+          </ol>
+        </section>
+        <details class="reference-card reference-issues">
+          <summary><h2 id="erros-comuns">Erros comuns</h2></summary>
+          <dl>
+            <div><dt>Inventários de dias diferentes</dt><dd>Gere os dois no mesmo dia antes de comparar.</dd></div>
+            <div><dt>Jacareí tem apenas parte da quantidade</dt><dd>Peça o que está disponível e coloque o saldo na lista de compras.</dd></div>
+            <div><dt>Cabeçalhos duplicados na base</dt><dd>Mantenha só o cabeçalho no topo e confira novamente a contagem de linhas.</dd></div>
+          </dl>
+        </details>
+        <section class="reference-card reference-contact" aria-labelledby="quem-chamar">
+          <h2 id="quem-chamar" tabindex="-1">Quem chamar</h2>
+          <p>Envie a lista à equipe de Jacareí. O contato para divergências de estoque ainda está a confirmar.</p>
+          <dl class="tutorial-metadata">
+            <div><dt>Responsável</dt><dd>A confirmar</dd></div>
+            <div><dt>Última atualização no guia</dt><dd><time datetime="2026-12-09">9 dez. 2026</time></dd></div>
+          </dl>
+        </section>
+      </aside>
+    </div>
+    <nav class="tutorial-related" aria-labelledby="relacionados">
+      <h2 id="relacionados">Procedimentos relacionados</h2>
+      <ul>
+        <li><a href="full-shopee.html">Preparar um envio ao Full Shopee</a></li>
+      </ul>
+    </nav>
+  </main>
+  <dialog class="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-panel">
+    <header class="viewer-bar"><h2 id="viewer-title">Print do tutorial</h2><button type="button" data-close>Fechar</button></header>
+    <div class="viewer-scroll" tabindex="0"><img alt=""></div>
+    <div class="viewer-controls" aria-label="Controles de ampliação">
+      <button type="button" data-zoom-out aria-label="Reduzir imagem">−</button>
+      <output aria-live="polite">100%</output>
+      <button type="button" data-zoom-in aria-label="Ampliar imagem">+</button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

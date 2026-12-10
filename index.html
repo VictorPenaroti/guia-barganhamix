@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manual de operações da BarganhaMix organizado pela rotina de pedidos, expedição, atendimento e estoque.">
+  <title>Manual de operações</title>
+  <link rel="icon" type="image/png" href="imagens/favicon.png">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="rotina.css">
+  <script src="rotina.js" defer></script>
+</head>
+<body class="guide-page routine-home">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="brand" href="index.html"><span class="book-mark" aria-hidden="true"><span></span></span><span>Guia BarganhaMix</span></a>
+  </div></header>
+  <main class="shell routine-main" id="conteudo" tabindex="-1">
+    <header class="routine-hero">
+      <div class="routine-hero-copy">
+        <h1>Manual de operações</h1>
+        <p class="intro">Consulte os procedimentos da BarganhaMix.</p>
+      </div>
+      <div class="routine-tools" hidden>
+        <div class="routine-search" role="search">
+          <label for="busca">O que você precisa fazer?</label>
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <input id="busca" type="search" placeholder="Ex.: devolução, etiqueta ou Flex" autocomplete="off" aria-controls="resultados" maxlength="120">
+            <button class="search-clear" id="limpar-busca" type="button" hidden>Limpar</button>
+          </div>
+        </div>
+        <fieldset class="warehouse-filter">
+          <legend>Estou em</legend>
+          <div class="warehouse-options">
+            <label><input type="radio" name="galpao" value="" checked><span>Todos</span></label>
+            <label><input type="radio" name="galpao" value="sp"><span>SP</span></label>
+            <label><input type="radio" name="galpao" value="jacarei"><span>Jacareí</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </header>
+    <div class="hours-marker" aria-hidden="true"></div>
+    <section class="hours-board" aria-labelledby="horarios-topo">
+      <div class="hours-heading">
+        <div class="hours-title">
+          <span class="hours-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div>
+            <h2 id="horarios-topo">Horários de referência · SP</h2>
+            <p class="hours-summary" id="resumo-horarios" hidden>Coletas Flex · 12h00 e 16h00 · dez. 2026</p>
+          </div>
+        </div>
+        <button id="alternar-horarios" class="hours-toggle" type="button" aria-controls="detalhes-horarios" aria-expanded="true" hidden>Recolher</button>
+      </div>
+      <div id="detalhes-horarios" class="hours-detail">
+        <div class="hours-strip" data-hours="sp" aria-label="Horários de SP">
+          <a href="pedidos.html#coletas"><strong>12h00 e 16h00</strong><span>Coletas Flex · dez. 2026</span></a>
+          <a href="pedidos.html#horarios"><strong>11h30 e 13h00</strong><span>SPX · pedidos e coleta</span></a>
+          <a href="pedidos.html#cortes-flex"><strong>14h00</strong><span>Amazon · pedidos e etiquetas</span></a>
+          <a href="pedidos.html#coletas"><strong>14h20</strong><span>Avisar a Solange</span></a>
+        </div>
+        <p class="hours-note" data-hours="jacarei" hidden>Os horários de coleta de Jacareí aguardam confirmação.</p>
+      </div>
+    </section>
+    <p class="warehouse-note" id="escopo-galpao" hidden>Esta lista inclui os fluxos deste galpão e os compartilhados. Selecione <strong>Todos</strong> para consultar também os de galpão a confirmar.</p>
+    <div class="search-feedback">
+      <p class="search-status" id="estado-busca" role="status"></p>
+      <button class="reset-filter" id="mostrar-todos" type="button" hidden>Ver todos os galpões</button>
+    </div>
+    <ul class="procedure-list results-list" id="resultados" aria-label="Resultados da busca" hidden></ul>
+    <section class="routine-section" id="rotina" aria-labelledby="rotina-titulo">
+      <h2 id="rotina-titulo">Rotina de trabalho</h2>
+      <div class="routine-directory">
+        <details class="routine-stage tone-pedido" id="etapa-pedidos" name="etapas-rotina">
+          <summary class="routine-stage-head">
+            <span class="routine-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 4h12v16H6zM9 8h6m-6 4h6m-6 4h4"/></svg></span>
+            <span class="routine-stage-copy"><span class="routine-stage-title">Receber pedidos</span>
+              <span class="routine-stage-hint">Registre pedidos de Flex, SPX e Amazon.</span>
+            </span>
+          </summary>
+          <ul class="procedure-list">
+            <li class="procedure" data-procedure data-warehouse="sp" data-keywords="olist lançamento importar pedidos">
+              <a class="procedure-row" href="pedidos.html">
+                <span class="procedure-name">Pedidos do dia a dia</span>
+                <span class="procedure-meta">
+                  <span class="procedure-tag tag-tiny">Tiny</span>
+                  <span class="procedure-location">SP</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </details>
+        <details class="routine-stage tone-separar" id="etapa-separacao" name="etapas-rotina">
+          <summary class="routine-stage-head">
+            <span class="routine-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 7h18v13H3zM4 7l2-4h12l2 4m-11 7 2 2 4-4"/></svg></span>
+            <span class="routine-stage-copy"><span class="routine-stage-title">Separar e conferir itens</span>
+              <span class="routine-stage-hint">Confira os itens antes de preparar a remessa.</span>
+            </span>
+          </summary>
+          <ul class="procedure-list">
+            <li class="procedure" data-procedure data-warehouse="sp" data-keywords="separação conferir sku conferir itens pedido">
+              <a class="procedure-row" href="pedidos.html#quantidades">
+                <span class="procedure-name">Conferir produtos e quantidades</span>
+                <span class="procedure-meta">
+                  <span class="procedure-tag tag-tiny">Tiny</span>
+                  <span class="procedure-location">SP</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </details>
+        <details class="routine-stage tone-documentos" id="etapa-documentos" name="etapas-rotina">
+          <summary class="routine-stage-head">
+            <span class="routine-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg></span>
+            <span class="routine-stage-copy"><span class="routine-stage-title">Emitir notas e etiquetas</span>
+              <span class="routine-stage-hint">Emita notas e imprima as etiquetas.</span>
+            </span>
+          </summary>
+          <ul class="procedure-list">
+            <li class="procedure" data-procedure data-warehouse="" data-keywords="olist nf nfe nf-e nota fiscal faturar volumes pacote">
+              <a class="procedure-row" href="envio-proprio.html#nota-fiscal">
+                <span class="procedure-name">Nota fiscal do envio próprio</span>
+                <span class="procedure-meta">
+                  <span class="procedure-tag tag-tiny">Tiny</span>
+                  <span class="procedure-location">Galpão a confirmar</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </details>
+        <details class="routine-stage tone-despacho" id="etapa-despacho" name="etapas-rotina">
+          <summary class="routine-stage-head">
+            <span class="routine-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 6h12v11H3zM15 9h3l3 4v4h-6"/><circle cx="7" cy="18" r="2" fill="white"/><circle cx="18" cy="18" r="2" fill="white"/></svg></span>
+            <span class="routine-stage-copy"><span class="routine-stage-title">Embalar e despachar pedidos</span>
+              <span class="routine-stage-hint">Confira a transportadora e os cortes de coleta.</span>
+            </span>
+          </summary>
+          <ul class="procedure-list">
+            <li class="procedure" data-procedure data-warehouse="" data-keywords="olist cotação frete j&amp;t embalagem">
+              <a class="procedure-row" href="envio-proprio.html">
+                <span class="procedure-name">Envio próprio e transportadora</span>
+                <span class="procedure-meta">
+                  <span class="procedure-tag tag-tiny">Tiny</span>
+                  <span class="procedure-location">Galpão a confirmar</span>
+                </span>
+              </a>
+            </li>
+            <li class="procedure" data-procedure data-warehouse="sp" data-keywords="transportadora coleta 14h20 solange amazon spx">
+              <a class="procedure-row" href="pedidos.html#horarios">
+                <span class="procedure-name">Horários de coleta e retirada</span>
+                <span class="procedure-meta">
+                  <span class="procedure-tag tag-neutral">Expedição</span>
+                  <span class="procedure-location">SP</span>
+                  <span class="procedure-flag flag-time"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tem horário</span>
+                </span>
+              </a>
+            </li>
+            <li class="procedure" data-procedure data-warehouse="sp" data-keywords="12h05 16h05 21h 23h horário limite corte pedidos">
+              <a class="procedure-row" href="pedidos.html#cortes-flex">
+                <span class="procedure-name">Cortes do Mercado Livre Flex</span>
+                <span class="procedure-meta">
+                  <span class="procedure-tag tag-ml">Mercado Livre</span>
+                  <span class="procedure-location">SP</span>
+                  <span class="procedure-flag flag-time"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tem horário</span>
+                  <span class="procedure-flag flag-warning"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 4 9 16H3L12 4Zm0 6v4m0 3v.1"/></svg>Atenção</span>
+                </span>
+              </a>
+            </li>
+            <li class="procedure" data-procedure data-warehouse="" data-keywords="rastreio rastrear código etiqueta tracking bia clickup" data-search-only hidden>
+              <a class="procedure-row" href="envio-proprio.html#rastreio">
+                <span class="procedure-name">Enviar rastreio do envio próprio</span>
+                <span class="procedure-meta">
+                  <span class="procedure-tag tag-tiny">Tiny</span>
+                  <span class="procedure-location">Galpão a confirmar</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </details>
+        <details class="routine-stage tone-pos-venda" id="etapa-pos-venda" name="etapas-rotina">
+          <summary class="routine-stage-head">
+            <span class="routine-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 15a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9ZM8 9h8m-8 4h5"/></svg></span>
+            <span class="routine-stage-copy"><span class="routine-stage-title">Atender no pós-venda</span>
+              <span class="routine-stage-hint">Trate dúvidas, devoluções e reclamações.</span>
+            </span>
+          </summary>
+          <ul class="procedure-list">
+            <li class="procedure" data-procedure data-warehouse="" data-keywords="mensagem inteligência artificial ia cliente pré venda pós venda">
+              <a class="procedure-row" href="atendimento.html">
+                <span class="procedure-name">Atendimento e chatbot</span>
+                <span class="procedure-meta">
+                  <span class="procedure-tag tag-marketplaces">Mercado Livre / Shopee</span>
+                  <span class="procedure-flag flag-time"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tem horário</span>
+                  <span class="procedure-location">Galpão a confirmar</span>
+                </span>
+              </a>
+            </li>
+            <li class="procedure" data-procedure data-warehouse="" data-keywords="ml devolver retorno cliente">
+              <a class="procedure-row" href="atendimento.html#devolucao-mercado-livre">
+                <span class="procedure-name">Devolução do Mercado Livre</span>
+                <span class="procedure-meta">
+                  <span class="procedure-tag tag-ml">Mercado Livre</span>
+                  <span class="procedure-location">Galpão a confirmar</span>
+                </span>
+              </a>
+            </li>
+            <li class="procedure" data-procedure data-warehouse="jacarei" data-keywords="devolver retorno galpão cliente">
+              <a class="procedure-row" href="atendimento.html#devolucao-shopee">
+                <span class="procedure-name">Devolução da Shopee para Jacareí</span>
+                <span class="procedure-meta">
+                  <span class="procedure-tag tag-shopee">Shopee</span>
+                  <span class="procedure-location">Destino Jacareí</span>
+                </span>
+              </a>
+            </li>
+            <li class="procedure" data-procedure data-warehouse="" data-keywords="defeito grave reclamação problema foto produto avariado">
+              <a class="procedure-row" href="atendimento.html#casos-especiais">
+                <span class="procedure-name">Tratar produto com defeito grave</span>
+                <span class="procedure-meta">
+                  <span class="procedure-tag tag-marketplaces">Mercado Livre / Shopee</span>
+                  <span class="procedure-location">Galpão a confirmar</span>
+                </span>
+              </a>
+            </li>
+            <li class="procedure" data-procedure data-warehouse="" data-keywords="reembolso reembolsar estorno planilha controle sku">
+              <a class="procedure-row" href="atendimento.html#reembolso">
+                <span class="procedure-name">Registrar reembolso</span>
+                <span class="procedure-meta">
+                  <span class="procedure-tag tag-neutral">Atendimento</span>
+                  <span class="procedure-location">Galpão a confirmar</span>
+                </span>
+              </a>
+            </li>
+            <li class="procedure" data-procedure data-warehouse="sp" data-keywords="atraso flex transportadora whatsapp atraso pedido reputação">
+              <a class="procedure-row" href="atendimento.html#atraso-flex">
+                <span class="procedure-name">Tratar atraso no Flex</span>
+                <span class="procedure-meta">
+                  <span class="procedure-tag tag-ml">Mercado Livre</span>
+                  <span class="procedure-location">SP</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </details>
+        <details class="routine-stage tone-estoque" id="etapa-estoque" name="etapas-rotina">
+          <summary class="routine-stage-head">
+            <span class="routine-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m12 3 9 4.5v9L12 21l-9-4.5v-9L12 3Zm-9 4.5 9 4.5 9-4.5M12 12v9M7.5 5.25l9 4.5"/></svg></span>
+            <span class="routine-stage-copy"><span class="routine-stage-title">Gerenciar estoque</span>
+              <span class="routine-stage-hint">Prepare transferências e envios para o Full.</span>
+            </span>
+          </summary>
+          <ul class="procedure-list">
+            <li class="procedure" data-procedure data-warehouse="sp jacarei" data-keywords="estoque vendas sku inventário transferencia galpão">
+              <a class="procedure-row" href="reposicao.html">
+                <span class="procedure-name">Reposição Jacareí → SP</span>
+                <span class="procedure-meta">
+                  <span class="procedure-tag tag-tiny">Tiny</span>
+                  <span class="procedure-location">Compartilhado · SP e Jacareí</span>
+                </span>
+              </a>
+            </li>
+            <li class="procedure" data-procedure data-warehouse="" data-keywords="full expedição coleta etiqueta caixas">
+              <a class="procedure-row" href="full-shopee.html">
+                <span class="procedure-name">Envio Full Shopee</span>
+                <span class="procedure-meta">
+                  <span class="procedure-tag tag-shopee">Shopee</span>
+                  <span class="procedure-flag flag-warning"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 4 9 16H3L12 4Zm0 6v4m0 3v.1"/></svg>Atenção</span>
+                  <span class="procedure-location">Galpão a confirmar</span>
+                </span>
+              </a>
+            </li>
+            <li class="procedure" data-procedure data-warehouse="" data-keywords="foto placa coleta prova registro caminhão full expedição" data-search-only hidden>
+              <a class="procedure-row" href="full-shopee.html#foto-da-coleta">
+                <span class="procedure-name">Fotografar a placa e os pedidos do Full</span>
+                <span class="procedure-meta">
+                  <span class="procedure-tag tag-shopee">Shopee</span>
+                  <span class="procedure-location">Galpão a confirmar</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </details>
+      </div>
+    </section>
+    <details class="preparation" id="preparacao">
+      <summary>
+        <svg class="preparation-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h12v16H6zM9 8h6m-6 4h6m-6 4h4"/></svg>
+        Em preparação
+      </summary>
+      <ul class="procedure-list">
+        <li class="procedure procedure-draft" data-stage="Receber pedidos" data-procedure data-warehouse="sp" data-keywords="ml pedidos contas barganha jooky meeky flex">
+          <span class="procedure-name">Mercado Livre Flex</span>
+          <span class="procedure-meta">
+            <span class="procedure-context">Receber pedidos</span>
+            <span class="procedure-tag tag-ml">Mercado Livre</span>
+            <span class="procedure-location">SP</span>
+          </span>
+        </li>
+        <li class="procedure procedure-draft" data-stage="Receber pedidos" data-procedure data-warehouse="sp" data-keywords="entrega rápida lançar pedido">
+          <span class="procedure-name">Shopee SPX</span>
+          <span class="procedure-meta">
+            <span class="procedure-context">Receber pedidos</span>
+            <span class="procedure-tag tag-shopee">Shopee</span>
+            <span class="procedure-location">SP</span>
+          </span>
+        </li>
+        <li class="procedure procedure-draft" data-stage="Receber pedidos" data-procedure data-warehouse="sp" data-keywords="amazon lançamento pedido">
+          <span class="procedure-name">Amazon · pedidos do dia</span>
+          <span class="procedure-meta">
+            <span class="procedure-context">Receber pedidos</span>
+            <span class="procedure-tag tag-amazon">Amazon</span>
+            <span class="procedure-location">SP</span>
+          </span>
+        </li>
+        <li class="procedure procedure-draft" data-stage="Emitir notas e etiquetas" data-procedure data-warehouse="sp" data-keywords="tiny olist nf nfe nf-e faturar nota fiscal spx imprimir etiqueta">
+          <span class="procedure-name">Nota fiscal da Shopee</span>
+          <span class="procedure-meta">
+            <span class="procedure-context">Emitir notas e etiquetas</span>
+            <span class="procedure-tag tag-shopee">Shopee</span>
+            <span class="procedure-location">SP</span>
+          </span>
+        </li>
+        <li class="procedure procedure-draft" data-stage="Emitir notas e etiquetas" data-procedure data-warehouse="sp" data-keywords="tiny olist nf nfe nf-e faturar nota fiscal imprimir etiquetas">
+          <span class="procedure-name">Nota e etiqueta da Amazon</span>
+          <span class="procedure-meta">
+            <span class="procedure-context">Emitir notas e etiquetas</span>
+            <span class="procedure-tag tag-amazon">Amazon</span>
+            <span class="procedure-location">SP</span>
+          </span>
+        </li>
+        <li class="procedure procedure-draft" data-stage="Emitir notas e etiquetas" data-procedure data-warehouse="sp" data-keywords="tiny elgin l42pro jooky meeky">
+          <span class="procedure-name">Impressora de etiquetas do Flex</span>
+          <span class="procedure-meta">
+            <span class="procedure-context">Emitir notas e etiquetas</span>
+            <span class="procedure-tag tag-ml">Mercado Livre</span>
+            <span class="procedure-location">SP</span>
+          </span>
+        </li>
+        <li class="procedure procedure-draft" data-procedure data-stage="Receber pedidos" data-warehouse="sp" data-keywords="amazon dba delivery by amazon entrega">
+          <span class="procedure-name">Amazon DBA</span>
+          <span class="procedure-meta">
+            <span class="procedure-context">Receber pedidos</span>
+            <span class="procedure-tag tag-amazon">Amazon</span>
+            <span class="procedure-location">SP</span>
+            <span class="procedure-pending">Modalidade a confirmar no guia</span>
+          </span>
+        </li>
+        <li class="procedure procedure-draft" data-procedure data-stage="Receber pedidos" data-warehouse="jacarei" data-keywords="pedidos coleta jacareí">
+          <span class="procedure-name">Shopee Coleta</span>
+          <span class="procedure-meta">
+            <span class="procedure-context">Receber pedidos</span>
+            <span class="procedure-tag tag-shopee">Shopee</span>
+            <span class="procedure-location">Jacareí</span>
+          </span>
+        </li>
+        <li class="procedure procedure-draft" data-procedure data-stage="Receber pedidos" data-warehouse="jacarei" data-keywords="entrada de pedidos tiktok">
+          <span class="procedure-name">Pedidos TikTok</span>
+          <span class="procedure-meta">
+            <span class="procedure-context">Receber pedidos</span>
+            <span class="procedure-tag tag-tiktok">TikTok</span>
+            <span class="procedure-location">Jacareí</span>
+          </span>
+        </li>
+        <li class="procedure procedure-draft" data-procedure data-stage="Emitir notas e etiquetas" data-warehouse="jacarei" data-keywords="ml imprimir etiquetas programadas">
+          <span class="procedure-name">Etiqueta programada do Mercado Livre</span>
+          <span class="procedure-meta">
+            <span class="procedure-context">Emitir notas e etiquetas</span>
+            <span class="procedure-tag tag-ml">Mercado Livre</span>
+            <span class="procedure-location">Jacareí</span>
+          </span>
+        </li>
+        <li class="procedure procedure-draft" data-procedure data-stage="Embalar e despachar pedidos" data-warehouse="sp" data-keywords="galpão são paulo coleta despachar">
+          <span class="procedure-name">Envios Agora</span>
+          <span class="procedure-meta">
+            <span class="procedure-context">Embalar e despachar pedidos</span>
+            <span class="procedure-tag tag-neutral">Expedição</span>
+            <span class="procedure-location">SP</span>
+          </span>
+        </li>
+        <li class="procedure procedure-draft" data-procedure data-stage="Atender no pós-venda" data-warehouse="" data-keywords="gobots chatbot atendimento">
+          <span class="procedure-name">Gobots</span>
+          <span class="procedure-meta"><span class="procedure-context">Atender no pós-venda</span></span>
+        </li>
+        <li class="procedure procedure-draft" data-procedure data-stage="Gerenciar estoque" data-warehouse="" data-keywords="ml full transferência galpão distribuição">
+          <span class="procedure-name">Envio Full Mercado Livre</span>
+          <span class="procedure-meta">
+            <span class="procedure-context">Gerenciar estoque</span>
+            <span class="procedure-tag tag-ml">Mercado Livre</span>
+          </span>
+        </li>
+        <li class="procedure procedure-draft" data-procedure data-warehouse="" data-stage="Ferramentas" data-keywords="nexo dashboard painel">
+          <span class="procedure-name">Nexo</span>
+          <span class="procedure-meta"><span class="procedure-context">Ferramentas</span><span class="procedure-pending">Procedimento a definir</span></span>
+        </li>
+      </ul>
+    </details>
+  </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "guia-barganhamix",
+  "private": true,
+  "scripts": {
+    "build:pedidos-imagens": "esbuild pedidos-imagens.jsx --bundle --format=iife --platform=browser --target=es2020 --jsx=automatic --minify --legal-comments=inline --outfile=pedidos-imagens.js"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,34 @@
+# Guia BarganhaMix
+
+Abra `index.html` no navegador. O site é estático e pode ser colocado na raiz de um repositório do GitHub Pages na etapa de publicação.
+
+## Trocar ou incluir um print
+
+1. Coloque o arquivo de imagem na pasta `imagens`.
+2. Na página do tutorial, insira o modelo abaixo dentro da `step-body`, logo após a instrução correspondente.
+3. Atualize `href` e `src` para a mesma imagem, ajuste as dimensões para as do arquivo e escreva um texto alternativo e uma legenda que expliquem o que a imagem mostra.
+4. Teste a ampliação e confira se os dados do print podem aparecer no manual.
+
+```html
+<figure class="tutorial-print">
+  <a class="print-link" href="imagens/nome-do-print.png">
+    <img src="imagens/nome-do-print.png" alt="Descreva o trecho relevante da tela" loading="lazy">
+    <span>Ampliar imagem</span>
+  </a>
+  <figcaption>Informe o que localizar na tela.</figcaption>
+</figure>
+```
+
+## Adicionar um tutorial
+
+Nas descrições dos cabeçalhos, use quebras de linha entre ideias completas. Quando houver uma lista curta de canais, deixe-a junta na linha seguinte sempre que houver espaço.
+
+1. Copie a página de um tutorial. Ajuste título, Quando usar, Fluxograma, Passo a passo, Erros comuns, Quem chamar, responsável e data de atualização.
+2. Reutilize os cartões `<details class="step" name="passos">`. Numere os cartões na ordem de leitura, adicione um `id` a cada `step-body` e use `open` no cartão que deve iniciar expandido. Aponte os links do fluxograma para os IDs correspondentes.
+3. Na página inicial, copie um item `data-procedure` na etapa correspondente. Para itens pendentes, use a lista **Em preparação** e indique a etapa em `data-stage`. Atualize a etiqueta do sistema e os termos de busca em `data-keywords`. Use `data-warehouse="sp"`, `"jacarei"`, `"sp jacarei"` ou um valor vazio quando o galpão estiver pendente. Para apontar a uma etapa específica, adicione um `id` à `step-body` e use `arquivo.html#id`.
+4. Adicione o tutorial ao menu `Tutoriais` no cabeçalho de cada página. Marque o link da página atual com `aria-current="page"`.
+
+## Antes de publicar
+
+Confirme a vigência dos horários do Flex de dezembro, a orientação da equipe sobre a nota do Flex, a data pedida no controle de reembolso e os marcadores e depósitos usados na reposição. Revise os textos e prints para remover dados de clientes, pedidos reais e informações internas que não devem ficar públicas.
+

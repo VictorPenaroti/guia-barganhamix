@@ -1,0 +1,386 @@
+/* Build: npx @tailwindcss/cli -i pedidos.tailwind.css -o pedidos.css
+   Install tailwindcss and @tailwindcss/cli at 4.3.5 to rebuild. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+.orders-page {
+  --orders-warm: #faf3eb;
+  --orders-warm-line: #f0dec9;
+}
+
+.orders-page .tutorial-heading {
+  @apply mb-6;
+}
+
+.orders-heading-panel {
+  @apply rounded-xl border px-4 py-4 sm:px-6 sm:py-5;
+  border-color: var(--line);
+  background: linear-gradient(to right, #fff5e9, var(--background));
+}
+
+.orders-page .tutorial-title {
+  @apply items-center gap-2.5 sm:gap-3;
+}
+
+.orders-page .tutorial-title h1 {
+  @apply leading-tight tracking-tight;
+  font-size: clamp(1.68rem, 4.8vw, 3.1rem);
+}
+
+.orders-page .tutorial-title .tutorial-icon {
+  @apply rounded-lg;
+}
+
+.orders-intro {
+  @apply mt-2 mb-0 max-w-2xl text-sm leading-relaxed sm:text-base;
+  color: var(--muted);
+}
+
+.orders-page .tutorial-steps > h2,
+.orders-hours > h2 {
+  @apply mb-3 text-lg leading-tight font-bold tracking-tight;
+}
+
+.orders-page .tutorial-steps .step {
+  @apply rounded-xl;
+}
+
+.orders-page .step summary,
+.orders-page .step-body {
+  @apply px-4 py-3.5 sm:px-5;
+}
+
+.orders-page .step summary:hover {
+  background: var(--background);
+}
+
+#antes-de-comecar > p,
+#coleta-de-pedidos > :is(p, ul) {
+  @apply max-w-none;
+}
+
+.orders-account-art {
+  @apply my-3 grid gap-3;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.orders-account-art .tutorial-print {
+  @apply m-0 min-w-0;
+}
+
+.orders-account-art .print-link {
+  @apply w-full cursor-zoom-in;
+}
+
+.orders-account-art img {
+  @apply h-auto max-h-none w-full;
+}
+
+.orders-marker {
+  @apply inline-block rounded-full px-2 py-0.5 align-baseline text-xs leading-snug font-semibold;
+  background: #edf1f7;
+  color: var(--ink);
+}
+
+.orders-page .step-number {
+  @apply rounded-md;
+}
+
+.orders-step-icon svg {
+  @apply size-[1.125rem] fill-none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.orders-hours {
+  @apply rounded-xl p-4 sm:p-5;
+}
+
+.orders-hours-group {
+  @apply rounded-lg border;
+  --hours-accent: var(--ink);
+  --hours-heading-bg: var(--background);
+  --hours-line: var(--line);
+  border-color: var(--hours-line);
+}
+
+.orders-hours-group + .orders-hours-group {
+  @apply mt-3;
+}
+
+.orders-cutoff {
+  --hours-accent: var(--stage-ink);
+  --hours-heading-bg: var(--orders-warm);
+  --hours-line: var(--orders-warm-line);
+}
+
+.orders-collection {
+  --hours-accent: var(--blue-dark);
+  --hours-heading-bg: var(--tint);
+}
+
+.orders-hours-group h3 {
+  @apply m-0 flex scroll-mt-4 items-center gap-2 rounded-t-lg border-b px-3 py-2 text-sm leading-snug font-semibold;
+  color: var(--hours-accent);
+  background: var(--hours-heading-bg);
+  border-color: var(--hours-line);
+}
+
+.orders-hours-group h3:target {
+  @apply underline underline-offset-4;
+}
+
+.orders-hours-icon {
+  @apply size-[1.125rem] shrink-0 fill-none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.orders-hours .schedule {
+  @apply m-0 block px-3 text-sm leading-snug;
+}
+
+.orders-schedule-row {
+  @apply grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-2 py-2;
+}
+
+.orders-schedule-row + .orders-schedule-row {
+  @apply border-t;
+  border-color: var(--hours-line);
+}
+
+.orders-schedule-row dt {
+  @apply whitespace-nowrap tabular-nums;
+  color: var(--hours-accent);
+}
+
+.orders-collection-notice {
+  @apply mt-2.5 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-2.5 rounded-lg border px-3 py-2.5;
+  border-color: #fecdd3;
+  border-inline-start: .2rem solid #dc2626;
+  background: #fff1f2;
+}
+
+.orders-collection-notice .orders-hours-icon {
+  @apply mt-0.5;
+  color: #991b1b;
+}
+
+.orders-collection-notice h3 {
+  @apply mt-0 mb-0.5 text-sm leading-snug font-semibold;
+  color: #991b1b;
+}
+
+.orders-collection-notice p {
+  @apply m-0 text-sm leading-relaxed;
+}
+
+:is(.tiny-instructions, .collection-instructions) {
+  @apply m-0 list-none p-0;
+  counter-reset: instruction-step;
+}
+
+:is(.tiny-instructions, .collection-instructions) > li {
+  @apply m-0 scroll-mt-12 border-t py-4;
+  border-color: var(--line);
+  counter-increment: instruction-step;
+}
+
+:is(.tiny-instructions, .collection-instructions) > li > h3 {
+  @apply mt-0 mb-2 flex items-start gap-2.5 text-base leading-7 font-bold sm:text-lg;
+}
+
+:is(.tiny-instructions, .collection-instructions) > li > h3::before {
+  @apply inline-grid size-7 shrink-0 place-items-center rounded-md text-sm font-bold tabular-nums;
+  content: counter(instruction-step);
+  background: var(--stage-bg);
+  color: var(--stage-ink);
+}
+
+.tiny-instructions p {
+  @apply mt-2 mb-0 max-w-[72ch] leading-relaxed;
+}
+
+.tiny-instructions .print-link {
+  @apply cursor-zoom-in;
+}
+
+.tiny-instructions figcaption {
+  @apply max-w-[67ch] text-sm leading-relaxed;
+}
+
+.tiny-instructions figure + p {
+  @apply mt-4;
+}
+
+.tiny-instructions li:target h3 {
+  color: var(--blue-dark);
+}
+
+.flex-protocol-guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem 1.5rem;
+  max-width: 54rem;
+  margin: 1rem 0;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--tint);
+  --flex-marker-color: #1d469f;
+}
+
+.flex-protocol-sheet {
+  position: relative;
+  flex: 3 1 20rem;
+  min-width: 0;
+  container-type: inline-size;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: #fff;
+  overflow: hidden;
+}
+
+.flex-protocol-sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.flex-protocol-marker {
+  position: absolute;
+  inset-block-start: var(--y);
+  inset-inline-start: var(--x);
+  transform: translate(-50%, -50%);
+}
+
+.flex-protocol-marker,
+.flex-protocol-guide li::before {
+  display: grid;
+  place-items: center;
+  width: var(--marker-size, 1.35rem);
+  height: var(--marker-size, 1.35rem);
+  border-radius: 50%;
+  background: var(--flex-marker-color);
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.flex-protocol-marker {
+  --marker-size: min(5cqw, 1.5rem);
+  --arrow-length: 3.4cqw;
+  font-size: min(3.3cqw, .8rem);
+  box-shadow: 0 0 0 1px #fff;
+}
+
+.flex-protocol-marker:nth-child(4),
+.flex-protocol-marker:nth-child(5) {
+  --arrow-length: 7cqw;
+}
+
+.flex-protocol-marker::before,
+.flex-protocol-marker::after {
+  position: absolute;
+  top: 50%;
+  content: "";
+}
+
+.flex-protocol-marker::before {
+  right: calc(100% - 1px);
+  width: var(--arrow-length);
+  height: 2px;
+  background: var(--flex-marker-color);
+  transform: translateY(-50%);
+}
+
+.flex-protocol-marker::after {
+  right: calc(100% + var(--arrow-length) - 4px);
+  width: .42rem;
+  height: .42rem;
+  border: solid var(--flex-marker-color);
+  border-width: 0 0 2px 2px;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.flex-protocol-guide figcaption {
+  flex: 2 1 14rem;
+  min-width: 0;
+}
+
+.flex-protocol-guide ol {
+  counter-reset: flex-marker;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.flex-protocol-guide li {
+  position: relative;
+  padding-inline-start: 1.9rem;
+  counter-increment: flex-marker;
+}
+
+.flex-protocol-guide li + li {
+  margin-top: .65rem;
+}
+
+.flex-protocol-guide li::before {
+  position: absolute;
+  inset-block-start: .12rem;
+  inset-inline-start: 0;
+  content: counter(flex-marker);
+}
+
+.flex-protocol-guide figcaption strong {
+  display: block;
+}
+
+.tiny-sources {
+  @apply mt-1 border-t pt-3 text-sm;
+  border-color: var(--line);
+}
+
+@media (min-width: 57rem) {
+  .orders-layout {
+    @apply grid-rows-[auto_1fr] gap-y-4;
+  }
+  .orders-layout .tutorial-steps {
+    grid-area: 1 / 1 / span 2 / 2;
+  }
+  .orders-hours {
+    grid-area: 1 / 2;
+  }
+  .orders-layout .tutorial-reference {
+    grid-area: 2 / 2;
+  }
+}
+
+.orders-step-end {
+  @apply mt-3 flex justify-end;
+}
+
+.orders-step-end button:not([hidden]) {
+  @apply -me-3 grid size-11 place-items-center rounded-md border-0 bg-transparent p-0;
+  color: var(--blue);
+}
+
+.orders-step-end button::after {
+  content: "";
+  inline-size: .56rem;
+  block-size: .56rem;
+  margin-top: .25rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(225deg);
+}
+
+.orders-step-end button:hover {
+  background: var(--tint);
+}
