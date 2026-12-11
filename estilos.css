@@ -95,3 +95,34 @@ body:has(.viewer[open]) { overflow: hidden; }
 .tag-amazon { background: #e9eff9; color: #2f4b74; }
 .tag-tiny { background: #e9f1ff; color: #1b4695; }
 .tag-tiktok { background: #f1eafb; color: #543879; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    :is(.routine-stage, .preparation, .orders-page .step, .orders-page .reference-issues)::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        block-size 420ms cubic-bezier(.25, .7, .35, 1),
+        opacity 300ms ease,
+        content-visibility 420ms allow-discrete;
+    }
+
+    :is(.routine-stage, .preparation, .orders-page .step, .orders-page .reference-issues)[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+
+  @supports not ((interpolate-size: allow-keywords) and selector(details::details-content)) {
+    :is(.routine-stage, .preparation, .orders-page .step, .orders-page .reference-issues)[open] > summary + * {
+      animation: reveal-details 320ms ease-out;
+    }
+
+    @keyframes reveal-details {
+      from { opacity: 0; transform: translateY(-.45rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+}
