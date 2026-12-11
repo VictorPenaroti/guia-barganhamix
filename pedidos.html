@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="imagens/favicon.png">
   <link rel="stylesheet" href="estilos.css">
   <link rel="stylesheet" href="tutoriais.css">
-  <link rel="stylesheet" href="pedidos.css">
+  <link rel="stylesheet" href="pedidos.css?v=2">
   <script src="pedidos-imagens.js" defer></script>
   <script src="pedidos-passos.js" defer></script>
 </head>
@@ -190,14 +190,9 @@
                   </figure>
                 </li>
                 <li id="quantidades" tabindex="-1">
-                  <h3>Confira os itens no tablet</h3>
-                  <p>Salve o PDF na pasta da data no <strong>OneDrive</strong>. Assim que sincronizar, abra o arquivo no tablet e confirme o pedido e o destinatário. Compare a <strong>descrição</strong>, o <strong>SKU</strong> e a <strong>quantidade</strong> de cada item com os produtos separados.</p>
-                  <figure class="tutorial-print">
-                    <a class="print-link" href="imagens/pedidos/lista-tablet.png" aria-label="Ampliar imagem: Recorte do PDF de separação com produto, SKU e quantidade em uma linha.">
-                      <img src="imagens/pedidos/lista-tablet.png" width="766" height="131" loading="lazy" alt="Recorte do PDF de separação com produto, SKU e quantidade em uma linha.">
-                    </a>
-                    <figcaption>Lista de separação em PDF no tablet.</figcaption>
-                  </figure>
+                  <h3>Processo de embalar</h3>
+                  <p>Salve o PDF na pasta da data no <strong>OneDrive</strong>. Assim que sincronizar, abra a lista no tablet para conferir os itens antes de embalar.</p>
+                  <p><a href="#processo-de-embalar"><strong>Ver como conferir o SKU e embalar o pedido</strong></a></p>
                 </li>
                 <li>
                   <h3>Inicie a embalagem no ERP</h3>
@@ -240,10 +235,58 @@
             </div>
           </details>
           <details class="step" name="passos">
+            <summary>
+              <span class="step-number orders-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 5h18v5H3zM5 10v9h14v-9m-9 4h4"/></svg></span>
+              <span>Processo de embalar</span>
+            </summary>
+            <div class="step-body" id="processo-de-embalar">
+              <p>Use a lista de separação no tablet para acompanhar um pedido por vez, da conferência até a etiqueta de envio.</p>
+              <ol class="orders-instructions" role="list">
+                <li>
+                  <h3>Localize o SKU no produto</h3>
+                  <p>O <strong>SKU</strong> é o código usado no estoque para identificar cada item e sua variação. Procure o código na etiqueta do produto ou na embalagem original. Leia o código inteiro e confira a cor, o tamanho ou o modelo, quando houver.</p>
+                  <p>Se o SKU estiver ilegível, ausente ou diferente da lista, consulte o cadastro do produto na Tiny antes de embalar.</p>
+                </li>
+                <li>
+                  <h3>Compare com a lista no tablet</h3>
+                  <p>Confirme o pedido e o destinatário. Na linha do item, compare a <strong>descrição</strong>, o <strong>SKU</strong> e a <strong>quantidade</strong> do PDF com o que foi separado. No exemplo abaixo, o mini tripé preto tem o SKU <strong>ds13467</strong> e o pedido tem <strong>1 unidade</strong>.</p>
+                  <figure class="tutorial-print">
+                    <a class="print-link" href="imagens/pedidos/lista-tablet.png" aria-label="Ampliar imagem da lista de separação no tablet">
+                      <img src="imagens/pedidos/lista-tablet.png" width="766" height="131" loading="lazy" alt="Lista de separação com as colunas Produto, Código (SKU/GTIN) e Quantidade.">
+                    </a>
+                    <figcaption>O código do item aparece na coluna <strong>Cód. (SKU/GTIN)</strong> do PDF.</figcaption>
+                  </figure>
+                </li>
+                <li>
+                  <h3>Escolha a embalagem e proteja os itens</h3>
+                  <p>Considere o tamanho, o peso e a quantidade de itens do pedido. Antes de lacrar o pacote, confira novamente os produtos e as quantidades na lista.</p>
+                  <p><strong>Itens frágeis:</strong> envolva cada item com o plástico de proteção antes de colocar no saquinho ou passar o stretch.</p>
+                  <ul>
+                    <li><strong>Saquinho cinza com lacre adesivo</strong> · Use quando todos os itens couberem com folga suficiente para fechar. Coloque os produtos dentro, retire a <strong>película azul</strong> que cobre a cola e pressione a aba para lacrar.</li>
+                    <li><strong>Plástico stretch preto</strong> · Use para produtos grandes ou pedidos com várias unidades que não caibam no saquinho. Envolva o produto ou o conjunto até ficar firme e confira se algum item pode se soltar.</li>
+                  </ul>
+                  <figure class="tutorial-print">
+                    <a class="print-link" href="imagens/pedidos/materiais-de-embalagem.webp" aria-label="Ampliar ilustração do saquinho cinza e do stretch preto">
+                      <img src="imagens/pedidos/materiais-de-embalagem.webp" width="1536" height="1024" loading="lazy" alt="À esquerda, mãos retiram a película azul do saquinho cinza. À direita, mãos envolvem caixas com plástico stretch preto.">
+                    </a>
+                    <figcaption>À esquerda, retirada da película azul. À direita, aplicação do stretch preto. Imagem ilustrativa.</figcaption>
+                  </figure>
+                </li>
+                <li>
+                  <h3>Confira e cole a etiqueta de envio</h3>
+                  <p>Compare a etiqueta impressa com o pedido que acabou de embalar. Cole a etiqueta numa superfície plana do pacote e mantenha o código de barras visível, sem dobras. Deixe o volume pronto para a coleta correspondente.</p>
+                </li>
+              </ol>
+              <div class="orders-step-end">
+                <button type="button" data-collapse-step aria-label="Recolher tutorial" hidden></button>
+              </div>
+            </div>
+          </details>
+          <details class="step" name="passos">
             <summary><span class="step-number orders-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1m-6 9 2 2 4-4"/></svg></span><span>Coleta de pedidos</span></summary>
             <div class="step-body" id="coleta-de-pedidos">
               <p>Antes da retirada, confira a modalidade na Tiny e deixe os volumes etiquetados e agrupados por canal.</p>
-              <ol class="collection-instructions" role="list">
+              <ol class="orders-instructions" role="list">
                 <li>
                   <h3 class="step-subheading">Mercado Livre Flex</h3>
                   <p>A coleta do Flex é feita por uma <strong>transportadora parceira da BarganhaMix</strong>.</p>

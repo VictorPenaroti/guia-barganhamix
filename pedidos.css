@@ -278,13 +278,13 @@
   --tw-leading: var(--leading-relaxed);
   line-height: var(--leading-relaxed);
 }
-:is(.tiny-instructions, .collection-instructions) {
+:is(.tiny-instructions, .orders-instructions) {
   margin: 0px;
   list-style-type: none;
   padding: 0px;
   counter-reset: instruction-step;
 }
-:is(.tiny-instructions, .collection-instructions) > li {
+:is(.tiny-instructions, .orders-instructions) > li {
   margin: 0px;
   scroll-margin-top: calc(var(--spacing) * 12);
   border-top-style: var(--tw-border-style);
@@ -293,7 +293,7 @@
   border-color: var(--line);
   counter-increment: instruction-step;
 }
-:is(.tiny-instructions, .collection-instructions) > li > h3 {
+:is(.tiny-instructions, .orders-instructions) > li > h3 {
   margin-top: 0px;
   margin-bottom: calc(var(--spacing) * 2);
   display: flex;
@@ -310,7 +310,7 @@
     line-height: var(--tw-leading, var(--text-lg--line-height));
   }
 }
-:is(.tiny-instructions, .collection-instructions) > li > h3::before {
+:is(.tiny-instructions, .orders-instructions) > li > h3::before {
   display: inline-grid;
   width: calc(var(--spacing) * 7);
   height: calc(var(--spacing) * 7);

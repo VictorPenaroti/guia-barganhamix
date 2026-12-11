@@ -150,12 +150,61 @@ html:has(.routine-home) { scroll-padding-top: 5.25rem; }
 }
 .procedure-name { display: block; min-width: 0; font-size: .97rem; font-weight: 680; line-height: 1.35; }
 .procedure-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .17rem .48rem; min-width: 0; color: var(--muted); }
+.order-procedure-list { display: grid; gap: .48rem; padding: .68rem; }
+.order-procedure-list > .procedure:not([hidden]) ~ .procedure:not([hidden]) { border-top: 0; }
+.procedure-row-with-icon {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: .16rem .7rem;
+  padding: .6rem .7rem;
+}
+.order-procedure-list .procedure-row-with-icon {
+  border: 1px solid var(--line);
+  border-radius: .56rem;
+}
+.order-procedure-list .procedure-row-with-icon:hover {
+  border-color: #ead6bb;
+  background: #fff9f2;
+}
+.procedure-row-with-icon .procedure-name { grid-area: 1 / 2; }
+.procedure-row-with-icon .procedure-meta { grid-area: 2 / 2; }
+.procedure-row-with-icon::after { grid-area: 1 / 3 / span 2; }
+.procedure-icon {
+  display: grid;
+  grid-area: 1 / 1 / span 2;
+  place-items: center;
+  align-self: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: .48rem;
+  color: #87470f;
+  background: #fdf0df;
+}
+.procedure-icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .procedure-meta > .procedure-tag { font-size: .76rem; }
 .procedure-meta > .procedure-flag { display: inline-flex; align-items: center; gap: .22rem; padding: 0; font-size: .77rem; }
 .flag-time { color: var(--blue-dark); }
 .flag-warning { color: #784409; }
 .procedure-flag svg { width: .87rem; height: .87rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .procedure-location, .procedure-pending { color: var(--muted); font-size: .8rem; }
+.procedure[data-warehouse]:not([data-warehouse=""]) .procedure-location {
+  display: inline-block;
+  padding: .08rem .38rem;
+  border-radius: .28rem;
+  font-size: .75rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.procedure[data-warehouse="sp"] .procedure-location { color: #1b4695; background: #e9f1ff; }
+.procedure[data-warehouse="jacarei"] .procedure-location { color: #5d3785; background: #efe6fa; }
+.procedure[data-warehouse="sp jacarei"] .procedure-location { color: #245542; background: #e7f4ec; }
 .preparation, .results-list { border: 1px solid var(--line); border-radius: .68rem; background: var(--paper); }
 .preparation { margin-top: .9rem; background: #f9fbff; }
 .results-list, .search-feedback { max-width: 60rem; }

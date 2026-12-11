@@ -179,22 +179,22 @@
   @apply m-0 text-sm leading-relaxed;
 }
 
-:is(.tiny-instructions, .collection-instructions) {
+:is(.tiny-instructions, .orders-instructions) {
   @apply m-0 list-none p-0;
   counter-reset: instruction-step;
 }
 
-:is(.tiny-instructions, .collection-instructions) > li {
+:is(.tiny-instructions, .orders-instructions) > li {
   @apply m-0 scroll-mt-12 border-t py-4;
   border-color: var(--line);
   counter-increment: instruction-step;
 }
 
-:is(.tiny-instructions, .collection-instructions) > li > h3 {
+:is(.tiny-instructions, .orders-instructions) > li > h3 {
   @apply mt-0 mb-2 flex items-start gap-2.5 text-base leading-7 font-bold sm:text-lg;
 }
 
-:is(.tiny-instructions, .collection-instructions) > li > h3::before {
+:is(.tiny-instructions, .orders-instructions) > li > h3::before {
   @apply inline-grid size-7 shrink-0 place-items-center rounded-md text-sm font-bold tabular-nums;
   content: counter(instruction-step);
   background: var(--stage-bg);
