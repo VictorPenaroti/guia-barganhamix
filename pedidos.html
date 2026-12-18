@@ -6,26 +6,35 @@
   <meta name="description" content="Separação, etiquetas e horários de expedição em SP para Shopee SPX, Mercado Livre Flex e Amazon.">
   <title>Pedidos do dia a dia | Guia BarganhaMix</title>
   <link rel="icon" type="image/png" href="imagens/favicon.png">
-  <script src="tema.js"></script>
-  <link rel="stylesheet" href="estilos.css?v=2">
-  <link rel="stylesheet" href="tutoriais.css">
-  <link rel="stylesheet" href="pedidos.css?v=2">
-  <link rel="stylesheet" href="tema.css?v=2">
+  <script src="tema.js?v=4"></script>
+  <link rel="stylesheet" href="estilos.css?v=7">
+  <link rel="stylesheet" href="tutoriais.css?v=7">
+  <link rel="stylesheet" href="pedidos.css?v=7">
+  <link rel="stylesheet" href="tema.css?v=6">
+  <link rel="stylesheet" href="interacoes.css?v=17">
   <script src="pedidos-imagens.js" defer></script>
-  <script src="pedidos-passos.js" defer></script>
+  <script src="pedidos-passos.js?v=6" defer></script>
 </head>
 <body class="guide-page tutorial-page tone-pedido orders-page">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="index.html"><span class="book-mark" aria-hidden="true"><span></span></span><span>Guia BarganhaMix</span></a>
+      <nav class="guide-navigation" aria-label="Navegação do guia">
+        <a href="index.html">Visão geral</a>
+        <a href="pedidos.html" aria-current="page">Pedidos do dia a dia</a>
+        <a href="index.html#rotina">Rotina de trabalho</a>
+        <a href="index.html#horarios-topo">Horários de SP</a>
+      </nav>
       <details class="tutorial-nav">
         <summary>Tutoriais</summary>
         <nav aria-label="Tutoriais">
           <ul class="nav-list">
             <li><a href="pedidos.html" aria-current="page">Pedidos do dia a dia</a></li>
+            <li><a href="notas-e-etiquetas.html">Notas e etiquetas</a></li>
             <li><a href="envio-proprio.html">Envio próprio</a></li>
             <li><a href="full-shopee.html">Envio Full Shopee</a></li>
+            <li><a href="full-mercado-livre.html">Envio Full Mercado Livre</a></li>
             <li><a href="atendimento.html">Atendimento e chatbot</a></li>
             <li><a href="reposicao.html">Reposição Jacareí → SP</a></li>
           </ul>
@@ -34,53 +43,17 @@
     </div>
   </header>
   <main class="shell tutorial-main" id="conteudo" tabindex="-1">
-    <header class="tutorial-heading">
-      <div class="orders-heading-panel">
-        <div class="tutorial-title">
-          <span class="tutorial-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 4h12v16H6zM9 8h6m-6 4h6m-6 4h4"/></svg></span>
-          <h1>Pedidos do dia a dia</h1>
-        </div>
-        <p class="tutorial-purpose orders-intro" id="quando-usar">
-          Separação, etiquetas e horários de expedição em SP.<br>
+    <header class="tutorial-heading orders-hero">
+      <span class="tutorial-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 4h12v16H6zM9 8h6m-6 4h6m-6 4h4"/></svg></span>
+      <div class="orders-hero-copy">
+        <h1>Pedidos do dia a dia</h1>
+        <p class="orders-intro" id="quando-usar">
+          Separe, embale e prepare os pedidos para coleta em SP.<br>
           Shopee SPX, Mercado Livre Flex e Amazon.
         </p>
       </div>
     </header>
-    <div class="tutorial-layout orders-layout">
-      <section class="reference-card orders-hours" aria-labelledby="horarios">
-        <h2 id="horarios" tabindex="-1">Horários de expedição em SP</h2>
-        <section class="orders-hours-group orders-cutoff" aria-labelledby="cortes-flex">
-          <h3 id="cortes-flex" tabindex="-1">
-            <svg class="orders-hours-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            Cortes por modalidade
-          </h3>
-          <dl class="schedule">
-            <div class="orders-schedule-row"><dt><time datetime="11:30">11h30</time></dt><dd>Shopee SPX</dd></div>
-            <div class="orders-schedule-row"><dt><time datetime="12:05">12h05</time></dt><dd>Mercado Livre Flex 21h</dd></div>
-            <div class="orders-schedule-row"><dt><time datetime="14:00">14h00</time></dt><dd>Lançar pedidos e imprimir etiquetas da Amazon</dd></div>
-            <div class="orders-schedule-row"><dt><time datetime="16:05">16h05</time></dt><dd>Mercado Livre Flex 23h</dd></div>
-          </dl>
-        </section>
-        <section class="orders-hours-group orders-collection" aria-labelledby="coletas">
-          <h3 id="coletas" tabindex="-1">
-            <svg class="orders-hours-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 5.5h12v11h-6m6-8h4l3 3v5h-2m-5 0h1m-13 0h2"/><circle cx="6.5" cy="16.5" r="2"/><circle cx="17.5" cy="16.5" r="2"/></svg>
-            Horários de coleta
-          </h3>
-          <dl class="schedule">
-            <div class="orders-schedule-row"><dt><time datetime="12:00">12h00</time></dt><dd>Flex · duas coletas na faixa do meio-dia</dd></div>
-            <div class="orders-schedule-row"><dt><time datetime="13:00">13h00</time></dt><dd>Coleta da Shopee SPX</dd></div>
-            <div class="orders-schedule-row"><dt><time datetime="14:20">14h20</time></dt><dd><strong>Avisar a Solange</strong> sobre a situação dos pedidos que ela vai levar.</dd></div>
-            <div class="orders-schedule-row"><dt><time datetime="16:00">16h00</time></dt><dd>Flex · uma coleta na faixa da tarde</dd></div>
-          </dl>
-        </section>
-        <aside class="orders-collection-notice" aria-labelledby="aviso-primeira-coleta">
-          <svg class="orders-hours-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4 3 20h18L12 4Zm0 6v4m0 3v.1"/></svg>
-          <div>
-            <h3 id="aviso-primeira-coleta">Atenção à primeira coleta</h3>
-            <p>É <strong>obrigatório</strong> entregar ao motoboy na <strong>primeira coleta</strong> todos os pedidos do Flex que saírem <strong>até as 12h05</strong>.</p>
-          </div>
-        </aside>
-      </section>
+    <div class="tutorial-layout">
       <section class="tutorial-steps" aria-labelledby="passo-a-passo">
         <h2 id="passo-a-passo" tabindex="-1">Passo a passo</h2>
         <div class="steps">
@@ -92,7 +65,7 @@
             <div class="step-body" id="antes-de-comecar">
               <h3 class="step-subheading">Como usamos a Tiny</h3>
               <p>O Mercado Livre é onde a venda acontece. Na <strong>Tiny (ERP da Olist)</strong>, consultamos os pedidos integrados, emitimos notas fiscais, organizamos a separação e imprimimos etiquetas conforme a modalidade de envio.</p>
-              <h3 class="step-subheading">Contas da operação</h3>
+              <h3 class="step-subheading" id="contas-da-operacao">Contas da operação</h3>
               <p>Temos <strong>três contas no Mercado Livre</strong> e <strong>três na Tiny</strong>, uma em cada sistema para cada operação.</p>
               <div class="orders-account-art">
                 <figure class="tutorial-print">
@@ -114,8 +87,9 @@
                 <li><strong>SP</strong> · Mercado Livre Flex <span class="orders-marker">mercadoenvios flex</span>, Shopee SPX <span class="orders-marker">spx entrega rápida</span>, Shopee Turbo <span class="orders-marker">shopee turbo spf</span>, Amazon DBA e Envios Agora.</li>
                 <li><strong>Jacareí</strong> · Shopee Coleta, pedidos do TikTok e pedidos do Mercado Livre com <span class="orders-marker">etiqueta com data programada</span>.</li>
               </ul>
-              <h4 class="step-subheading">Outros marcadores</h4>
+              <h4 class="step-subheading" id="marcadores-do-pedido">Outros marcadores</h4>
               <p>As tags <span class="orders-marker">1ª venda</span> e <span class="orders-marker">pedido cancelado</span> trazem informações da venda.</p>
+              <p>Quando aparecer <strong>pedido cancelado</strong>, consulte a situação da venda antes de incluir o pedido na lista de separação ou no lote de expedição.</p>
               <p>Os horários desta página se referem à operação de SP. Antes de processar um pedido, confira o <strong>galpão responsável</strong>, a modalidade de envio e se a conta da loja está aberta na Tiny.</p>
               <div class="orders-step-end">
                 <button type="button" data-collapse-step aria-label="Recolher tutorial" hidden></button>
@@ -137,7 +111,7 @@
                   </figure>
                 </li>
                 <li>
-                  <h3>Localize os pedidos de SP</h3>
+                  <h3 class="step-subheading" id="localizar-pedidos-de-sp">Localize os pedidos de SP</h3>
                   <p>Abra <strong>Aguardando separação</strong>. Use os filtros e confira a forma de envio e os marcadores para identificar os pedidos que SP vai expedir, como <strong>Mercado Livre Flex</strong> e <strong>Shopee SPX Entrega Rápida</strong>.</p>
                   <figure class="tutorial-print">
                     <a class="print-link" href="imagens/pedidos/localizar-pedidos.png" aria-label="Ampliar imagem: Tela com a aba Aguardando separação e o marcador Mercado Envios Flex numerados.">
@@ -147,7 +121,7 @@
                   </figure>
                 </li>
                 <li>
-                  <h3>Mova os pedidos para Separadas</h3>
+                  <h3 class="step-subheading" id="organizar-fila-separacao">Mova os pedidos para Separadas</h3>
                   <p>Para organizar a fila, marque os pedidos que quer mover. Abra o menu de três pontos (<strong>…</strong>) e, em <strong>Alterar situação</strong>, clique na <strong>bolinha verde Separado</strong>. Se apenas um pedido mudar de situação, repita nos demais.</p>
                   <figure class="tutorial-print">
                     <a class="print-link" href="imagens/pedidos/marcar-como-separado.png" aria-label="Ampliar imagem: menu do pedido e bolinha verde Separado numerados.">
@@ -197,7 +171,7 @@
                   <p><a href="#processo-de-embalar"><strong>Ver como conferir o SKU e embalar o pedido</strong></a></p>
                 </li>
                 <li>
-                  <h3>Inicie a embalagem no ERP</h3>
+                  <h3 class="step-subheading" id="embalar-na-tiny">Inicie a embalagem no ERP</h3>
                   <p>Volte à aba <strong>Separadas</strong> para embalar o lote que você conferiu no tablet.</p>
                   <figure class="tutorial-print">
                     <a class="print-link" href="imagens/pedidos/embalar-pedidos.png" aria-label="Ampliar imagem: Recortes da aba Separadas e da barra inferior, com a seleção e Embalar pedidos destacados.">
@@ -245,12 +219,12 @@
               <p>Use a lista de separação no tablet para acompanhar um pedido por vez, da conferência até a etiqueta de envio.</p>
               <ol class="orders-instructions" role="list">
                 <li>
-                  <h3>Localize o SKU no produto</h3>
+                  <h3 class="step-subheading" id="localizar-sku">Localize o SKU no produto</h3>
                   <p>O <strong>SKU</strong> é o código usado no estoque para identificar cada item e sua variação. Procure o código na etiqueta do produto ou na embalagem original. Leia o código inteiro e confira a cor, o tamanho ou o modelo, quando houver.</p>
                   <p>Se o SKU estiver ilegível, ausente ou diferente da lista, consulte o cadastro do produto na Tiny antes de embalar.</p>
                 </li>
                 <li>
-                  <h3>Compare com a lista no tablet</h3>
+                  <h3 class="step-subheading" id="conferir-no-tablet">Compare com a lista no tablet</h3>
                   <p>Confirme o pedido e o destinatário. Na linha do item, compare a <strong>descrição</strong>, o <strong>SKU</strong> e a <strong>quantidade</strong> do PDF com o que foi separado. No exemplo abaixo, o mini tripé preto tem o SKU <strong>ds13467</strong> e o pedido tem <strong>1 unidade</strong>.</p>
                   <figure class="tutorial-print">
                     <a class="print-link" href="imagens/pedidos/lista-tablet.png" aria-label="Ampliar imagem da lista de separação no tablet">
@@ -258,9 +232,11 @@
                     </a>
                     <figcaption>O código do item aparece na coluna <strong>Cód. (SKU/GTIN)</strong> do PDF.</figcaption>
                   </figure>
+                  <h4 class="step-subheading" id="divergencia-na-separacao">Se houver divergência na conferência</h4>
+                  <p>Separe o pedido para revisão. Confira a variação no cadastro da Tiny, conte as unidades novamente e confirme o galpão responsável. Retome a embalagem depois de resolver a diferença.</p>
                 </li>
                 <li>
-                  <h3>Escolha a embalagem e proteja os itens</h3>
+                  <h3 class="step-subheading" id="materiais-de-embalagem">Escolha a embalagem e proteja os itens</h3>
                   <p>Considere o tamanho, o peso e a quantidade de itens do pedido. Antes de lacrar o pacote, confira novamente os produtos e as quantidades na lista.</p>
                   <p><strong>Itens frágeis:</strong> envolva cada item com o plástico de proteção antes de colocar no saquinho ou passar o stretch.</p>
                   <ul>
@@ -361,22 +337,7 @@
           </details>
         </div>
       </section>
-      <aside class="tutorial-reference" aria-label="Referências do tutorial">
-        <details class="reference-card reference-issues">
-          <summary><h2 id="erros-comuns">Erros comuns</h2></summary>
-          <dl>
-            <div><dt>O PDF não aparece no tablet</dt><dd>Confira se está na pasta da data no OneDrive e se a sincronização terminou.</dd></div>
-          </dl>
-        </details>
-      </aside>
     </div>
-    <nav class="tutorial-related" aria-labelledby="relacionados">
-      <h2 id="relacionados">Procedimentos relacionados</h2>
-      <ul>
-        <li><a href="envio-proprio.html">Cotar e preparar um envio próprio</a></li>
-        <li><a href="atendimento.html#atraso-flex">Tratar um atraso do Flex</a></li>
-      </ul>
-    </nav>
   </main>
   <div id="visualizador-pedidos"></div>
 </body>

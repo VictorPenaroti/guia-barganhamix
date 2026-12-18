@@ -25,8 +25,8 @@
 }
 @layer utilities;
 .orders-page {
-  --orders-warm: #faf3eb;
-  --orders-warm-line: #f0dec9;
+  --orders-warm: #f3edfc;
+  --orders-warm-line: #ddd0f3;
 }
 .orders-page .tutorial-heading {
   margin-bottom: calc(var(--spacing) * 6);
@@ -44,7 +44,7 @@
     padding-block: calc(var(--spacing) * 5);
   }
   border-color: var(--line);
-  background: linear-gradient(to right, #fff5e9, var(--background));
+  background: linear-gradient(to right, #f3edfc, var(--background));
 }
 .orders-page .tutorial-title {
   align-items: center;
@@ -97,9 +97,6 @@
   @media (width >= 40rem) {
     padding-inline: calc(var(--spacing) * 5);
   }
-}
-.orders-page .step summary:hover {
-  background: var(--background);
 }
 #antes-de-comecar > p, #coleta-de-pedidos > :is(p, ul) {
   max-width: none;
@@ -480,21 +477,6 @@
   line-height: var(--tw-leading, var(--text-sm--line-height));
   border-color: var(--line);
 }
-@media (min-width: 57rem) {
-  .orders-layout {
-    grid-template-rows: auto 1fr;
-    row-gap: calc(var(--spacing) * 4);
-  }
-  .orders-layout .tutorial-steps {
-    grid-area: 1 / 1 / span 2 / 2;
-  }
-  .orders-hours {
-    grid-area: 1 / 2;
-  }
-  .orders-layout .tutorial-reference {
-    grid-area: 2 / 2;
-  }
-}
 .orders-step-end {
   margin-top: calc(var(--spacing) * 3);
   display: flex;
@@ -521,9 +503,6 @@
   border: solid currentColor;
   border-width: 0 2px 2px 0;
   transform: rotate(225deg);
-}
-.orders-step-end button:hover {
-  background: var(--tint);
 }
 @property --tw-border-style {
   syntax: "*";
@@ -577,3 +556,68 @@
     }
   }
 }
+
+.orders-page .tutorial-main {
+  max-inline-size: 70rem;
+}
+.orders-page .tutorial-layout {
+  grid-template-areas: "steps";
+  grid-template-columns: minmax(0, 1fr);
+}
+.orders-page .orders-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(.75rem, 2vw, 1.35rem);
+  margin-block-end: clamp(1rem, 2vw, 1.6rem);
+  padding: clamp(1rem, 2.8vw, 2rem);
+}
+.orders-hero h1 {
+  font-size: clamp(1.7rem, 4vw, 3.05rem);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.orders-hero .orders-intro { margin-block-start: .5rem; }
+.orders-page .tutorial-steps .steps { gap: .6rem; }
+.orders-page .tutorial-steps .step > summary {
+  min-block-size: 3.4rem;
+  border-radius: inherit;
+}
+.orders-page .tutorial-steps .step[open] > summary {
+  border-radius: .68rem .68rem 0 0;
+}
+.orders-page .tutorial-steps .step > summary:focus-visible {
+  outline-offset: -3px;
+  outline-width: 2px;
+}
+
+@media (hover: hover) {
+  .guide-page.orders-page .tutorial-steps .step > summary:hover {
+    color: var(--stage-ink);
+    background-color: color-mix(in srgb, var(--paper), var(--stage-bg) 72%);
+  }
+  .guide-page.orders-page .tutorial-steps .step[open] > summary:hover {
+    background-color: var(--stage-bg);
+  }
+}
+
+@media (max-width: 30rem) {
+  .orders-page .orders-hero .tutorial-icon { inline-size: 2.25rem; block-size: 2.25rem; }
+}
+
+.orders-page .tutorial-favorite {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline-end: 2.7rem;
+  translate: 0 .6rem;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 0;
+  border-radius: .5rem;
+  color: var(--stage-ink);
+  background: var(--stage-bg);
+  font-size: 1.25rem;
+}
+.orders-page .tutorial-favorite-row { position: relative; }
+.orders-page .tutorial-steps .has-tutorial-favorite > summary > :nth-child(2) { margin-inline-end: 2.75rem; }

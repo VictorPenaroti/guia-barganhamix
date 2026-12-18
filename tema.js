@@ -47,6 +47,52 @@
     applyTheme();
     header.append(toggle);
 
+    if (header.querySelector(".guide-navigation")) {
+      const sidebarKey = "barganhamix-sidebar";
+      const sidebarToggle = document.createElement("button");
+      sidebarToggle.type = "button";
+      sidebarToggle.className = "sidebar-toggle";
+      sidebarToggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m7-11-3 3 3 3"/></svg>';
+      const navigation = header.querySelector(".guide-navigation");
+      navigation.id = "guide-navigation";
+      sidebarToggle.setAttribute("aria-controls", navigation.id);
+      const controls = document.createElement("div");
+      controls.className = "guide-sidebar-controls";
+      controls.append(toggle, sidebarToggle);
+      header.append(controls);
+
+      function setSidebar(collapsed) {
+        root.toggleAttribute("data-sidebar-collapsed", collapsed);
+        sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
+        const label = collapsed ? "Expandir barra lateral" : "Recolher barra lateral";
+        sidebarToggle.setAttribute("aria-label", label);
+        sidebarToggle.title = label;
+      }
+
+      function restoreSidebar() {
+        try {
+          setSidebar(localStorage.getItem(sidebarKey) === "collapsed");
+        } catch {
+          setSidebar(false);
+        }
+      }
+
+      sidebarToggle.addEventListener("click", () => {
+        root.classList.add("sidebar-in-motion");
+        const collapsed = !root.hasAttribute("data-sidebar-collapsed");
+        setSidebar(collapsed);
+        try {
+          localStorage.setItem(sidebarKey, collapsed ? "collapsed" : "expanded");
+        } catch {
+          // The current page still responds to the toggle.
+        }
+      });
+      restoreSidebar();
+      window.addEventListener("pageshow", (event) => {
+        if (event.persisted) restoreSidebar();
+      });
+    }
+
     const supportsFade = typeof document.startViewTransition === "function";
     if (!supportsFade) root.classList.add("theme-fade");
     let transition;

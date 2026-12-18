@@ -50,10 +50,6 @@
   @apply px-4 py-3.5 sm:px-5;
 }
 
-.orders-page .step summary:hover {
-  background: var(--background);
-}
-
 #antes-de-comecar > p,
 #coleta-de-pedidos > :is(p, ul) {
   @apply max-w-none;
@@ -347,20 +343,6 @@
   border-color: var(--line);
 }
 
-@media (min-width: 57rem) {
-  .orders-layout {
-    @apply grid-rows-[auto_1fr] gap-y-4;
-  }
-  .orders-layout .tutorial-steps {
-    grid-area: 1 / 1 / span 2 / 2;
-  }
-  .orders-hours {
-    grid-area: 1 / 2;
-  }
-  .orders-layout .tutorial-reference {
-    grid-area: 2 / 2;
-  }
-}
 
 .orders-step-end {
   @apply mt-3 flex justify-end;
@@ -381,6 +363,51 @@
   transform: rotate(225deg);
 }
 
-.orders-step-end button:hover {
-  background: var(--tint);
+
+.orders-page .tutorial-main {
+  max-inline-size: 70rem;
+}
+.orders-page .tutorial-layout {
+  grid-template-areas: "steps";
+  grid-template-columns: minmax(0, 1fr);
+}
+.orders-page .orders-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(.75rem, 2vw, 1.35rem);
+  margin-block-end: clamp(1rem, 2vw, 1.6rem);
+  padding: clamp(1rem, 2.8vw, 2rem);
+}
+.orders-hero h1 {
+  font-size: clamp(1.7rem, 4vw, 3.05rem);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.orders-hero .orders-intro { margin-block-start: .5rem; }
+.orders-page .tutorial-steps .steps { gap: .6rem; }
+.orders-page .tutorial-steps .step > summary {
+  min-block-size: 3.4rem;
+  border-radius: inherit;
+}
+.orders-page .tutorial-steps .step[open] > summary {
+  border-radius: .68rem .68rem 0 0;
+}
+.orders-page .tutorial-steps .step > summary:focus-visible {
+  outline-offset: -3px;
+  outline-width: 2px;
+}
+
+@media (hover: hover) {
+  .guide-page.orders-page .tutorial-steps .step > summary:hover {
+    color: var(--stage-ink);
+    background-color: color-mix(in srgb, var(--paper), var(--stage-bg) 72%);
+  }
+  .guide-page.orders-page .tutorial-steps .step[open] > summary:hover {
+    background-color: var(--stage-bg);
+  }
+}
+
+@media (max-width: 30rem) {
+  .orders-page .orders-hero .tutorial-icon { inline-size: 2.25rem; block-size: 2.25rem; }
 }

@@ -6,24 +6,34 @@
   <meta name="description" content="Use para responder clientes, revisar respostas da IA e tratar devoluções, reembolsos ou reclamações.">
   <title>Atendimento e chatbot | Guia BarganhaMix</title>
   <link rel="icon" type="image/png" href="imagens/favicon.png">
-  <script src="tema.js"></script>
-  <link rel="stylesheet" href="estilos.css">
-  <link rel="stylesheet" href="tutoriais.css">
-  <link rel="stylesheet" href="tema.css?v=2">
+  <script src="tema.js?v=4"></script>
+  <link rel="stylesheet" href="estilos.css?v=7">
+  <link rel="stylesheet" href="tutoriais.css?v=7">
+  <link rel="stylesheet" href="tema.css?v=6">
+  <link rel="stylesheet" href="interacoes.css?v=17">
   <script src="imagem.js" defer></script>
+  <script src="pedidos-passos.js?v=4" defer></script>
 </head>
 <body class="guide-page tutorial-page tone-pos-venda">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="index.html"><span class="book-mark" aria-hidden="true"><span></span></span><span>Guia BarganhaMix</span></a>
+      <nav class="guide-navigation" aria-label="Navegação do guia">
+        <a href="index.html">Visão geral</a>
+        <a href="pedidos.html">Pedidos do dia a dia</a>
+        <a href="index.html#rotina">Rotina de trabalho</a>
+        <a href="index.html#horarios-topo">Horários de SP</a>
+      </nav>
       <details class="tutorial-nav">
         <summary>Tutoriais</summary>
         <nav aria-label="Tutoriais">
           <ul class="nav-list">
             <li><a href="pedidos.html">Pedidos do dia a dia</a></li>
+            <li><a href="notas-e-etiquetas.html">Notas e etiquetas</a></li>
             <li><a href="envio-proprio.html">Envio próprio</a></li>
             <li><a href="full-shopee.html">Envio Full Shopee</a></li>
+            <li><a href="full-mercado-livre.html">Envio Full Mercado Livre</a></li>
             <li><a href="atendimento.html" aria-current="page">Atendimento e chatbot</a></li>
             <li><a href="reposicao.html">Reposição Jacareí → SP</a></li>
           </ul>
@@ -55,41 +65,152 @@
     <div class="tutorial-layout">
       <section class="tutorial-steps" aria-labelledby="passo-a-passo">
         <h2 id="passo-a-passo" tabindex="-1">Passo a passo</h2>
-        <p class="procedure-tip">Comece pelas conversas novas pela manhã e revise as pendências antes das <strong>14h</strong>.</p>
+        <p class="procedure-tip tutorial-notice" data-notice="info"><strong>Rotina de atendimento.</strong> Comece pelas conversas novas pela manhã e revise as pendências antes das <strong>14h</strong>.</p>
         <div class="steps">
-          <details class="step" name="passos" open>
+          <details class="step" name="passos">
             <summary><span class="step-number">1</span><span>Responda às dúvidas de pré-venda</span></summary>
-            <div class="step-body" id="pre-venda"><p>A equipe assume a maioria das conversas de pré-venda. Para dúvidas de medida, compatibilidade ou material, consulte o anúncio e a ficha do produto. Responda com a informação confirmada. Se a IA não souber responder, responda manualmente e registre a resposta como sugestão de melhoria.</p></div>
+            <div class="step-body" id="pre-venda">
+              <ol class="annotated-steps">
+                <li><strong>Dúvida recebida.</strong> Identifique o que o cliente precisa saber e abra o anúncio do produto correspondente.</li>
+                <li><strong>Informação conferida.</strong> Compare as informações antes de responder. Se a IA não souber, responda manualmente com o dado confirmado.</li>
+                <li><strong>Sugestão para a IA.</strong> Registre a resposta como sugestão de melhoria para o chatbot.</li>
+              </ol>
+              <figure class="tutorial-print annotated-guide">
+                <a class="print-link" href="imagens/tutoriais/atendimento/pre-venda.webp">
+                  <img src="imagens/tutoriais/atendimento/pre-venda.webp" width="960" height="519" loading="lazy" alt="Ilustração com setas numeradas na ordem da lista. Responda às dúvidas de pré-venda.">
+                  <span>Ampliar imagem</span>
+                </a>
+                <figcaption>Esquema ilustrativo · Atendimento · Pré e pós-venda</figcaption>
+              </figure>
+            </div>
           </details>
           <details class="step" name="passos">
             <summary><span class="step-number">2</span><span>Revise as respostas de pós-venda</span></summary>
-            <div class="step-body" id="pos-venda"><p>Revise <strong>toda resposta da IA</strong>. Confira se a informação está correta, completa e clara. Se houver erro, corrija a resposta para o cliente e registre a sugestão de melhoria para o chatbot.</p></div>
+            <div class="step-body" id="pos-venda">
+              <ol class="annotated-steps">
+                <li><strong>Resposta da IA.</strong> Leia a mensagem inteira e confronte a resposta com a dúvida do cliente e os dados do pedido.</li>
+                <li><strong>Ajuste manual.</strong> Corrija eventuais erros ou informações incompletas na conversa e registre a sugestão de melhoria.</li>
+              </ol>
+              <figure class="tutorial-print annotated-guide">
+                <a class="print-link" href="imagens/tutoriais/atendimento/pos-venda.webp">
+                  <img src="imagens/tutoriais/atendimento/pos-venda.webp" width="960" height="394" loading="lazy" alt="Ilustração com setas numeradas na ordem da lista. Revise as respostas de pós-venda.">
+                  <span>Ampliar imagem</span>
+                </a>
+                <figcaption>Esquema ilustrativo · Atendimento · Pré e pós-venda</figcaption>
+              </figure>
+            </div>
           </details>
           <details class="step" name="passos">
             <summary><span class="step-number">3</span><span>Trate uma devolução no Mercado Livre</span></summary>
-            <div class="step-body" id="devolucao-mercado-livre"><p>Oriente o cliente no chat primeiro. Se a orientação não resolver, use a opção de devolução oferecida pelo bot no próprio chat do Mercado Livre.</p></div>
+            <div class="step-body" id="devolucao-mercado-livre">
+              <ol class="annotated-steps">
+                <li><strong>Conversa do pedido.</strong> Oriente o cliente pelo chat. Se precisar seguir com a devolução, use a opção disponível no atendimento.</li>
+                <li><strong>Painel de pós-venda.</strong> Acompanhe o caso em Vendas, na área Gerenciar Pós-venda, e confira o prazo exibido.</li>
+                <li><strong>Pacote recebido.</strong> Compare o que chegou com o pedido. Se houver divergência, use a contestação disponível e junte as evidências pedidas.</li>
+              </ol>
+              <figure class="tutorial-print annotated-guide">
+                <a class="print-link" href="imagens/tutoriais/atendimento/devolucao-mercado-livre.webp">
+                  <img src="imagens/tutoriais/atendimento/devolucao-mercado-livre.webp" width="960" height="519" loading="lazy" alt="Ilustração com setas numeradas na ordem da lista. Trate uma devolução no Mercado Livre.">
+                  <span>Ampliar imagem</span>
+                </a>
+                <figcaption>Esquema ilustrativo · Atendimento · Pré e pós-venda</figcaption>
+              </figure>
+              <p><a href="https://vendedores.mercadolivre.com.br/aprender/nota/use-a-secao-pos-venda-para-acompanhar-suas-devolucoes">Central de aprendizagem do Mercado Livre · Acompanhar devoluções</a></p>
+            </div>
           </details>
           <details class="step" name="passos">
             <summary><span class="step-number">4</span><span>Encaminhe uma devolução da Shopee</span></summary>
-            <div class="step-body" id="devolucao-shopee"><p>O produto devolvido pela Shopee deve ser encaminhado para o <strong>galpão de Jacareí</strong>.</p></div>
+            <div class="step-body" id="devolucao-shopee">
+              <ol class="annotated-steps">
+                <li><strong>Solicitação na Shopee.</strong> Abra o pedido na Central do Vendedor e acompanhe a solicitação.</li>
+                <li><strong>Conferência física.</strong> Ao receber o item, registre qualquer avaria ou falta e consulte as opções do caso.</li>
+                <li><strong>Encaminhamento.</strong> Encaminhe o produto devolvido ao galpão de Jacareí.</li>
+              </ol>
+              <figure class="tutorial-print annotated-guide">
+                <a class="print-link" href="imagens/tutoriais/atendimento/devolucao-shopee.webp">
+                  <img src="imagens/tutoriais/atendimento/devolucao-shopee.webp" width="960" height="519" loading="lazy" alt="Ilustração com setas numeradas na ordem da lista. Encaminhe uma devolução da Shopee.">
+                  <span>Ampliar imagem</span>
+                </a>
+                <figcaption>Esquema ilustrativo · Atendimento · Pré e pós-venda</figcaption>
+              </figure>
+            </div>
           </details>
           <details class="step" name="passos">
             <summary><span class="step-number">5</span><span>Registre um reembolso</span></summary>
-            <div class="step-body" id="reembolso"><p>Use a planilha <strong>Controle de reembolso</strong> para as duas plataformas. Registre o SKU, a descrição do item, a plataforma, o problema, o código e a data do pedido. Confirme qual data usar no campo do controle. Para o Mercado Livre, preencha também a loja: <strong>Meeky, Barganha ou Jooky</strong>.</p></div>
+            <div class="step-body" id="reembolso">
+              <ol class="annotated-steps">
+                <li><strong>Controle de reembolso.</strong> Abra a planilha e registre a plataforma, o código do pedido e a data conforme a orientação interna do campo.</li>
+                <li><strong>Dados do produto.</strong> Preencha a linha com a identificação do item e o motivo do reembolso.</li>
+                <li><strong>Loja do Mercado Livre.</strong> Quando o pedido for do Mercado Livre, registre também a loja da venda.</li>
+              </ol>
+              <figure class="tutorial-print annotated-guide">
+                <a class="print-link" href="imagens/tutoriais/atendimento/reembolso.webp">
+                  <img src="imagens/tutoriais/atendimento/reembolso.webp" width="960" height="519" loading="lazy" alt="Ilustração com setas numeradas na ordem da lista. Registre um reembolso.">
+                  <span>Ampliar imagem</span>
+                </a>
+                <figcaption>Esquema ilustrativo · Atendimento · Pré e pós-venda</figcaption>
+              </figure>
+            </div>
           </details>
           <details class="step" name="passos">
             <summary><span class="step-number">6</span><span>Trate um atraso Flex</span></summary>
-            <div class="step-body" id="atraso-flex"><p>Registre o pedido na aba <strong>Atraso Flex</strong> e cobre a transportadora pelo WhatsApp. Se o atraso afetar a reputação, solicite um e-mail da transportadora com a justificativa.</p></div>
+            <div class="step-body" id="atraso-flex">
+              <ol class="annotated-steps">
+                <li><strong>Controle operacional.</strong> Registre o pedido na aba Atraso Flex.</li>
+                <li><strong>Posição da entrega.</strong> Peça à transportadora uma atualização sobre a entrega pelo WhatsApp.</li>
+                <li><strong>Atraso com impacto.</strong> Se afetar a reputação, solicite a justificativa da transportadora por e-mail.</li>
+              </ol>
+              <figure class="tutorial-print annotated-guide">
+                <a class="print-link" href="imagens/tutoriais/atendimento/atraso-flex.webp">
+                  <img src="imagens/tutoriais/atendimento/atraso-flex.webp" width="960" height="519" loading="lazy" alt="Ilustração com setas numeradas na ordem da lista. Trate um atraso Flex.">
+                  <span>Ampliar imagem</span>
+                </a>
+                <figcaption>Esquema ilustrativo · Atendimento · Pré e pós-venda</figcaption>
+              </figure>
+            </div>
           </details>
           <details class="step" name="passos">
             <summary><span class="step-number">7</span><span>Peça uma foto em caso de defeito grave</span></summary>
-            <div class="step-body" id="casos-especiais"><p>Peça uma foto do produto ao cliente antes de seguir com a solução.</p></div>
+            <div class="step-body" id="casos-especiais">
+              <ol class="annotated-steps">
+                <li><strong>Registro do defeito.</strong> Peça uma foto em que o defeito esteja visível.</li>
+                <li><strong>Conferência do pedido.</strong> Confirme se a foto corresponde ao produto e ao pedido em atendimento.</li>
+                <li><strong>Evidências adicionais.</strong> Se a plataforma pedir mais registros, siga as instruções da solicitação no próprio caso.</li>
+              </ol>
+              <figure class="tutorial-print annotated-guide">
+                <a class="print-link" href="imagens/tutoriais/atendimento/casos-especiais.webp">
+                  <img src="imagens/tutoriais/atendimento/casos-especiais.webp" width="960" height="519" loading="lazy" alt="Ilustração com setas numeradas na ordem da lista. Peça uma foto em caso de defeito grave.">
+                  <span>Ampliar imagem</span>
+                </a>
+                <figcaption>Esquema ilustrativo · Atendimento · Pré e pós-venda</figcaption>
+              </figure>
+              <p><a href="https://vendedores.mercadolivre.com.br/aprender/nota/quais-evidencias-apresentar-e-como-envia-las-em-uma-reclamacao-ou-mediacao">Central de aprendizagem do Mercado Livre · Evidências em reclamações</a></p>
+            </div>
           </details>
           <details class="step" name="passos">
             <summary><span class="step-number">8</span><span>Conclua a conversa e confira as pendências</span></summary>
-            <div class="step-body" id="encerrar-atendimento"><p>Quando o atendimento terminar, marque a conversa com o <strong>check de concluída</strong>. Antes das 14h, revise as conversas abertas e confira os registros na planilha.</p></div>
+            <div class="step-body" id="encerrar-atendimento">
+              <ol class="annotated-steps">
+                <li><strong>Conversa resolvida.</strong> Quando o atendimento terminar, marque a conversa com o check de concluída.</li>
+                <li><strong>Revisão de pendências.</strong> Antes das 14h, reveja as conversas em aberto e confira os registros na planilha.</li>
+              </ol>
+              <figure class="tutorial-print annotated-guide">
+                <a class="print-link" href="imagens/tutoriais/atendimento/encerrar-atendimento.webp">
+                  <img src="imagens/tutoriais/atendimento/encerrar-atendimento.webp" width="960" height="394" loading="lazy" alt="Ilustração com setas numeradas na ordem da lista. Conclua a conversa e confira as pendências.">
+                  <span>Ampliar imagem</span>
+                </a>
+                <figcaption>Esquema ilustrativo · Atendimento · Pré e pós-venda</figcaption>
+              </figure>
+            </div>
           </details>
         </div>
+        <nav class="tutorial-related" aria-labelledby="relacionados">
+          <h2 id="relacionados">Procedimentos relacionados</h2>
+          <ul>
+            <li><a href="index.html#hora-1205">Conferir os horários de corte do Flex</a></li>
+            <li><a href="envio-proprio.html#rastreio">Localizar o passo de envio do rastreio</a></li>
+          </ul>
+        </nav>
       </section>
       <aside class="tutorial-reference" aria-label="Referências do tutorial">
         <section class="reference-card" aria-labelledby="fluxograma">
@@ -118,13 +239,6 @@
         </section>
       </aside>
     </div>
-    <nav class="tutorial-related" aria-labelledby="relacionados">
-      <h2 id="relacionados">Procedimentos relacionados</h2>
-      <ul>
-        <li><a href="pedidos.html#cortes-flex">Conferir os horários de corte do Flex</a></li>
-        <li><a href="envio-proprio.html#rastreio">Localizar o passo de envio do rastreio</a></li>
-      </ul>
-    </nav>
   </main>
   <dialog class="viewer" aria-labelledby="viewer-title">
   <div class="viewer-panel">

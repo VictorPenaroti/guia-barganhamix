@@ -39,7 +39,6 @@ summary { cursor: pointer; }
 .step summary::-webkit-details-marker { display: none; }
 .step summary::after { content: ""; width: .56rem; height: .56rem; margin: 0 .15rem .28rem .3rem; border: solid var(--blue); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .step[open] summary::after { transform: rotate(225deg); margin-bottom: -.25rem; }
-.step summary:hover { background: #f6f9ff; }
 .step-number { display: grid; place-items: center; min-width: 2rem; min-height: 2rem; padding: .1rem; background: var(--tint); color: var(--blue-dark); border-radius: .3rem; font-variant-numeric: tabular-nums; }
 .step-body { padding: .95rem 1rem 1.1rem; border-top: 1px solid var(--line); }
 .step-body > :first-child { margin-top: 0; }
@@ -81,13 +80,19 @@ body:has(.viewer[open]) { overflow: hidden; }
   .shell { width: calc(100% - 1.25rem); }
   .brand { font-size: .98rem; }
 }
-.guide-page .shell { width: min(112rem, calc(100% - clamp(2rem, 7vw, 11rem))); }
-.tone-pedido { --stage-ink: #8d430b; --stage-bg: #fff0df; }
+/* Keep header, content and section edges on the same page grid. */
+.guide-page {
+  --page-max: 89rem;
+  --page-gutter: clamp(1rem, 3.5vw, 3rem);
+  --section-gap: clamp(.8rem, 1.4vw, 1.25rem);
+}
+.guide-page .shell { width: min(var(--page-max), calc(100% - 2 * var(--page-gutter))); }
+.tone-pedido { --stage-ink: #53318e; --stage-bg: #eee7fb; }
 .tone-separar { --stage-ink: #1b4a9e; --stage-bg: #eaf2ff; }
-.tone-documentos { --stage-ink: #604087; --stage-bg: #f3edfb; }
-.tone-despacho { --stage-ink: #194539; --stage-bg: #ebf6f0; }
-.tone-pos-venda { --stage-ink: #9a3139; --stage-bg: #fcecef; }
-.tone-estoque { --stage-ink: #12616a; --stage-bg: #e7f6f7; }
+.tone-documentos { --stage-ink: #453789; --stage-bg: #efebff; }
+.tone-despacho { --stage-ink: #23467c; --stage-bg: #e8effc; }
+.tone-pos-venda { --stage-ink: #653680; --stage-bg: #f2eafa; }
+.tone-estoque { --stage-ink: #354486; --stage-bg: #eceffc; }
 .procedure-tag, .procedure-flag { display: inline-block; border-radius: .3rem; padding: .12rem .4rem; font-size: .8rem; font-weight: 650; line-height: 1.35; }
 .procedure-tag { background: #edf1f6; color: #334463; }
 .tag-ml { background: #fff4cc; color: #674c00; }
@@ -98,7 +103,7 @@ body:has(.viewer[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
-    :is(.routine-stage, .preparation, .orders-page .step, .orders-page .reference-issues)::details-content {
+    :is(.routine-stage, .preparation, .tutorial-steps .step, .tutorial-page .reference-issues)::details-content {
       interpolate-size: allow-keywords;
       block-size: 0;
       overflow: clip;
@@ -109,14 +114,14 @@ body:has(.viewer[open]) { overflow: hidden; }
         content-visibility 420ms allow-discrete;
     }
 
-    :is(.routine-stage, .preparation, .orders-page .step, .orders-page .reference-issues)[open]::details-content {
+    :is(.routine-stage, .preparation, .tutorial-steps .step, .tutorial-page .reference-issues)[open]::details-content {
       block-size: auto;
       opacity: 1;
     }
   }
 
   @supports not ((interpolate-size: allow-keywords) and selector(details::details-content)) {
-    :is(.routine-stage, .preparation, .orders-page .step, .orders-page .reference-issues)[open] > summary + * {
+    :is(.routine-stage, .preparation, .tutorial-steps .step, .tutorial-page .reference-issues)[open] > summary + * {
       animation: reveal-details 320ms ease-out;
     }
 

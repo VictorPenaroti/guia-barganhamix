@@ -6,24 +6,34 @@
   <meta name="description" content="A cada 15 dias, use as vendas dos últimos dois meses e os estoques dos galpões para decidir o que transferir ou comprar.">
   <title>Reposição Jacareí → SP | Guia BarganhaMix</title>
   <link rel="icon" type="image/png" href="imagens/favicon.png">
-  <script src="tema.js"></script>
-  <link rel="stylesheet" href="estilos.css">
-  <link rel="stylesheet" href="tutoriais.css">
-  <link rel="stylesheet" href="tema.css?v=2">
+  <script src="tema.js?v=4"></script>
+  <link rel="stylesheet" href="estilos.css?v=7">
+  <link rel="stylesheet" href="tutoriais.css?v=7">
+  <link rel="stylesheet" href="tema.css?v=6">
+  <link rel="stylesheet" href="interacoes.css?v=17">
   <script src="imagem.js" defer></script>
+  <script src="pedidos-passos.js?v=4" defer></script>
 </head>
 <body class="guide-page tutorial-page tone-estoque">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="index.html"><span class="book-mark" aria-hidden="true"><span></span></span><span>Guia BarganhaMix</span></a>
+      <nav class="guide-navigation" aria-label="Navegação do guia">
+        <a href="index.html">Visão geral</a>
+        <a href="pedidos.html">Pedidos do dia a dia</a>
+        <a href="index.html#rotina">Rotina de trabalho</a>
+        <a href="index.html#horarios-topo">Horários de SP</a>
+      </nav>
       <details class="tutorial-nav">
         <summary>Tutoriais</summary>
         <nav aria-label="Tutoriais">
           <ul class="nav-list">
             <li><a href="pedidos.html">Pedidos do dia a dia</a></li>
+            <li><a href="notas-e-etiquetas.html">Notas e etiquetas</a></li>
             <li><a href="envio-proprio.html">Envio próprio</a></li>
             <li><a href="full-shopee.html">Envio Full Shopee</a></li>
+            <li><a href="full-mercado-livre.html">Envio Full Mercado Livre</a></li>
             <li><a href="atendimento.html">Atendimento e chatbot</a></li>
             <li><a href="reposicao.html" aria-current="page">Reposição Jacareí → SP</a></li>
           </ul>
@@ -57,35 +67,135 @@
       <section class="tutorial-steps" aria-labelledby="passo-a-passo">
         <h2 id="passo-a-passo" tabindex="-1">Passo a passo</h2>
         <div class="steps">
-          <details class="step" name="passos" open>
+          <details class="step" name="passos">
             <summary><span class="step-number">1</span><span>Gere os relatórios de vendas no Tiny</span></summary>
-            <div class="step-body" id="relatorios-vendas"><p>Abra <strong>Vendas → Relatório → Geral → Vendas</strong>. Escolha <strong>Intervalo</strong>, informe o período de dois meses até hoje e selecione <strong>Agrupar por → Produtos</strong>.</p><p>Em <strong>Opções avançadas</strong>, selecione um marcador de saída de SP por vez, gere o relatório e salve os arquivos na mesma pasta. Use os marcadores confirmados para o ciclo.</p></div>
+            <div class="step-body" id="relatorios-vendas">
+              <ol class="annotated-steps">
+                <li><strong>Relatório na Tiny.</strong> Abra o relatório de vendas e selecione o agrupamento por produtos.</li>
+                <li><strong>Período de vendas.</strong> Informe o período dos dois últimos meses até a data em que está gerando o relatório.</li>
+                <li><strong>Marcadores de SP.</strong> Em Opções avançadas, selecione um marcador de saída de SP confirmado para o ciclo. Repita e salve os relatórios na mesma pasta.</li>
+              </ol>
+              <figure class="tutorial-print annotated-guide">
+                <a class="print-link" href="imagens/tutoriais/reposicao/relatorios-vendas.webp">
+                  <img src="imagens/tutoriais/reposicao/relatorios-vendas.webp" width="960" height="519" loading="lazy" alt="Ilustração com setas numeradas na ordem da lista. Gere os relatórios de vendas no Tiny.">
+                  <span>Ampliar imagem</span>
+                </a>
+                <figcaption>Esquema ilustrativo · Tiny e planilha Envio SP · Reposição</figcaption>
+              </figure>
+            </div>
           </details>
           <details class="step" name="passos">
             <summary><span class="step-number">2</span><span>Gere os dois inventários no mesmo dia</span></summary>
-            <div class="step-body" id="inventarios"><p>Abra <strong>Suprimentos → Controle de estoque → Inventário de estoque → Gerar inventário</strong>. Gere o inventário para <strong>Estoque SP</strong> e repita para o depósito de <strong>Jacareí</strong> no mesmo dia.</p></div>
+            <div class="step-body" id="inventarios">
+              <ol class="annotated-steps">
+                <li><strong>Inventário na Tiny.</strong> Abra Inventário de estoque e selecione Gerar inventário.</li>
+                <li><strong>Depósitos.</strong> Gere um arquivo para cada depósito, ambos no mesmo dia.</li>
+                <li><strong>Identificação do arquivo.</strong> Confira o depósito de cada arquivo antes de copiar os saldos. Em caso de divergência, compare o saldo por SKU com a contagem física.</li>
+              </ol>
+              <figure class="tutorial-print annotated-guide">
+                <a class="print-link" href="imagens/tutoriais/reposicao/inventarios.webp">
+                  <img src="imagens/tutoriais/reposicao/inventarios.webp" width="960" height="519" loading="lazy" alt="Ilustração com setas numeradas na ordem da lista. Gere os dois inventários no mesmo dia.">
+                  <span>Ampliar imagem</span>
+                </a>
+                <figcaption>Esquema ilustrativo · Tiny e planilha Envio SP · Reposição</figcaption>
+              </figure>
+              <p><a href="https://ajuda.olist.com/gestao-de-estoque/estoque">Central de Ajuda da Olist · Estoque e transferências entre depósitos</a></p>
+            </div>
           </details>
           <details class="step" name="passos">
             <summary><span class="step-number">3</span><span>Atualize as três bases da planilha Envio SP</span></summary>
-            <div class="step-body" id="bases-planilha"><p>Substitua os dados antigos nas abas de vendas, estoque de SP e estoque de Jacareí. Na base de vendas, cole os relatórios um abaixo do outro, com <strong>um único cabeçalho</strong> no topo. Preserve as abas e as fórmulas do modelo.</p></div>
+            <div class="step-body" id="bases-planilha">
+              <ol class="annotated-steps">
+                <li><strong>Base de vendas.</strong> Empilhe as exportações de vendas na aba correspondente com um único cabeçalho.</li>
+                <li><strong>Bases de estoque.</strong> Cole cada inventário na aba do depósito correspondente.</li>
+                <li><strong>Estrutura da planilha.</strong> Substitua as bases antigas e preserve as abas e as fórmulas do modelo.</li>
+              </ol>
+              <figure class="tutorial-print annotated-guide">
+                <a class="print-link" href="imagens/tutoriais/reposicao/bases-planilha.webp">
+                  <img src="imagens/tutoriais/reposicao/bases-planilha.webp" width="960" height="519" loading="lazy" alt="Ilustração com setas numeradas na ordem da lista. Atualize as três bases da planilha Envio SP.">
+                  <span>Ampliar imagem</span>
+                </a>
+                <figcaption>Esquema ilustrativo · Tiny e planilha Envio SP · Reposição</figcaption>
+              </figure>
+            </div>
           </details>
           <details class="step" name="passos">
             <summary><span class="step-number">4</span><span>Confira os dados</span></summary>
-            <div class="step-body" id="conferir-dados"><ul><li>Todos os registros precisam ter SKU.</li><li>As quantidades precisam estar em formato numérico.</li><li>Revise duplicações indevidas de SKU nas bases de estoque.</li><li>Na base de vendas, compare o total de linhas de dados com a soma dos relatórios. Exclua cabeçalhos dessa contagem e remova linhas em branco e cabeçalhos repetidos.</li></ul></div>
+            <div class="step-body" id="conferir-dados">
+              <ol class="annotated-steps">
+                <li><strong>Identificação das linhas.</strong> Confira se todos os registros têm SKU e revise duplicidades indevidas nos inventários.</li>
+                <li><strong>Dados numéricos.</strong> Verifique se o Excel reconhece as quantidades como números.</li>
+                <li><strong>Contagem de linhas.</strong> Compare o total de registros e remova linhas vazias e cabeçalhos repetidos.</li>
+              </ol>
+              <p class="tutorial-notice" data-notice="confirmed"><strong>Confirmação dos dados.</strong> Siga para o cálculo quando os SKUs, as quantidades e a contagem de registros estiverem revisados.</p>
+              <figure class="tutorial-print annotated-guide">
+                <a class="print-link" href="imagens/tutoriais/reposicao/conferir-dados.webp">
+                  <img src="imagens/tutoriais/reposicao/conferir-dados.webp" width="960" height="519" loading="lazy" alt="Ilustração com setas numeradas na ordem da lista. Confira os dados.">
+                  <span>Ampliar imagem</span>
+                </a>
+                <figcaption>Esquema ilustrativo · Tiny e planilha Envio SP · Reposição</figcaption>
+              </figure>
+            </div>
           </details>
           <details class="step" name="passos">
             <summary><span class="step-number">5</span><span>Identifique a necessidade de SP</span></summary>
-            <div class="step-body" id="calcular-necessidade"><p class="formula"><strong>Necessidade</strong> = vendas dos últimos dois meses − estoque SP</p><p>Separe os SKUs com resultado maior que zero. Dentro desse grupo, comece pelos itens com <strong>0 a 5 unidades em SP</strong>.</p></div>
+            <div class="step-body" id="calcular-necessidade">
+              <ol class="annotated-steps">
+                <li><strong>Exemplo · SKU fictício.</strong> Use o total vendido nos últimos dois meses para o SKU. Neste exemplo, foram 18 unidades.</li>
+                <li><strong>Estoque em SP.</strong> Subtraia o estoque de SP do total vendido. Neste exemplo, o saldo atual é 3.</li>
+                <li><strong>Necessidade calculada.</strong> Separe as necessidades acima de zero e priorize os SKUs que têm de 0 a 5 unidades em SP.</li>
+              </ol>
+              <figure class="tutorial-print annotated-guide">
+                <a class="print-link" href="imagens/tutoriais/reposicao/calcular-necessidade.webp">
+                  <img src="imagens/tutoriais/reposicao/calcular-necessidade.webp" width="960" height="519" loading="lazy" alt="Ilustração com setas numeradas na ordem da lista. Identifique a necessidade de SP.">
+                  <span>Ampliar imagem</span>
+                </a>
+                <figcaption>Esquema ilustrativo · Tiny e planilha Envio SP · Reposição</figcaption>
+              </figure>
+            </div>
           </details>
           <details class="step" name="passos">
             <summary><span class="step-number">6</span><span>Compare com o estoque de Jacareí</span></summary>
-            <div class="step-body" id="comparar-estoque"><ul><li><strong>Cobre tudo:</strong> peça a quantidade necessária a Jacareí.</li><li><strong>Cobre uma parte:</strong> peça a quantidade disponível e coloque o saldo na lista de compras.</li><li><strong>Está zerado:</strong> coloque toda a necessidade na lista de compras.</li></ul></div>
+            <div class="step-body" id="comparar-estoque">
+              <ol class="annotated-steps">
+                <li><strong>Necessidade de SP.</strong> Compare a necessidade com a quantidade disponível do mesmo SKU em Jacareí.</li>
+                <li><strong>Saldo em Jacareí.</strong> Se o saldo cobrir tudo, peça a quantidade necessária. Se cobrir só parte, peça o que está disponível.</li>
+                <li><strong>Saldo para compras.</strong> Coloque na lista de compras apenas o saldo que faltou. Se Jacareí estiver zerado, coloque a necessidade inteira.</li>
+              </ol>
+              <figure class="tutorial-print annotated-guide">
+                <a class="print-link" href="imagens/tutoriais/reposicao/comparar-estoque.webp">
+                  <img src="imagens/tutoriais/reposicao/comparar-estoque.webp" width="960" height="519" loading="lazy" alt="Ilustração com setas numeradas na ordem da lista. Compare com o estoque de Jacareí.">
+                  <span>Ampliar imagem</span>
+                </a>
+                <figcaption>Esquema ilustrativo · Tiny e planilha Envio SP · Reposição</figcaption>
+              </figure>
+            </div>
           </details>
           <details class="step" name="passos">
             <summary><span class="step-number">7</span><span>Envie a lista de transferência</span></summary>
-            <div class="step-body" id="lista-transferencia"><p>Inclua <strong>SKU, Necessidade, Estoque SP, Estoque Jacareí e Quantidade a enviar</strong>. Ordene por menor estoque em SP e, em caso de empate, por maior necessidade. Confira se a quantidade pedida cabe no estoque de Jacareí e mantenha a lista de compras separada.</p><blockquote>Bom dia! Segue a lista de reposição para o galpão de SP, com SKU e quantidade por item. Por favor, priorizem os itens com estoque zerado ou baixo e avisem se encontrarem alguma divergência no estoque.</blockquote></div>
+            <div class="step-body" id="lista-transferencia">
+              <ol class="annotated-steps">
+                <li><strong>Cabeçalhos da lista.</strong> Inclua o SKU, a necessidade, os estoques de SP e Jacareí e a quantidade a enviar.</li>
+                <li><strong>Ordem de prioridade.</strong> Ordene pelo menor estoque de SP. Em caso de empate, priorize a maior necessidade.</li>
+                <li><strong>Envio para Jacareí.</strong> Confira se a transferência cabe no saldo de Jacareí e encaminhe a lista à equipe de lá.</li>
+              </ol>
+              <figure class="tutorial-print annotated-guide">
+                <a class="print-link" href="imagens/tutoriais/reposicao/lista-transferencia.webp">
+                  <img src="imagens/tutoriais/reposicao/lista-transferencia.webp" width="960" height="519" loading="lazy" alt="Ilustração com setas numeradas na ordem da lista. Envie a lista de transferência.">
+                  <span>Ampliar imagem</span>
+                </a>
+                <figcaption>Esquema ilustrativo · Tiny e planilha Envio SP · Reposição</figcaption>
+              </figure>
+              <blockquote>Bom dia! Segue a lista de reposição para o galpão de SP, com SKU e quantidade por item. Por favor, priorizem os itens com estoque zerado ou baixo e avisem se encontrarem alguma divergência no estoque.</blockquote>
+            </div>
           </details>
         </div>
+        <nav class="tutorial-related" aria-labelledby="relacionados">
+          <h2 id="relacionados">Procedimentos relacionados</h2>
+          <ul>
+            <li><a href="full-shopee.html">Preparar um envio ao Full Shopee</a></li>
+          </ul>
+        </nav>
       </section>
       <aside class="tutorial-reference" aria-label="Referências do tutorial">
         <section class="reference-card" aria-labelledby="fluxograma">
@@ -116,12 +226,6 @@
         </section>
       </aside>
     </div>
-    <nav class="tutorial-related" aria-labelledby="relacionados">
-      <h2 id="relacionados">Procedimentos relacionados</h2>
-      <ul>
-        <li><a href="full-shopee.html">Preparar um envio ao Full Shopee</a></li>
-      </ul>
-    </nav>
   </main>
   <dialog class="viewer" aria-labelledby="viewer-title">
   <div class="viewer-panel">

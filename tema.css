@@ -31,7 +31,6 @@
   border-radius: 2rem;
   background: var(--background);
 }
-.theme-switch:hover .theme-track { background: var(--tint); }
 .theme-thumb {
   position: absolute;
   display: grid;
@@ -40,10 +39,10 @@
   inset-inline-start: .125rem;
   inline-size: 1.625rem;
   block-size: 1.625rem;
-  border: 1px solid #ead6bb;
+  border: 1px solid #d6c7f5;
   border-radius: 50%;
-  color: #87470f;
-  background: #fdf0df;
+  color: #53318e;
+  background: #eee7fb;
 }
 .theme-thumb svg {
   grid-area: 1 / 1;
@@ -65,33 +64,33 @@
 .theme-switch[aria-checked="true"] .theme-sun { opacity: 0; transform: rotate(32deg) scale(.65); }
 .theme-switch[aria-checked="true"] .theme-moon { opacity: 1; transform: none; }
 
-[data-theme="dark"] .tone-pedido { --stage-ink: #ffc58f; --stage-bg: #422c25; }
+[data-theme="dark"] .tone-pedido { --stage-ink: #d9c2ff; --stage-bg: #33264e; }
 [data-theme="dark"] .tone-separar { --stage-ink: #a4c8ff; --stage-bg: #223753; }
 [data-theme="dark"] .tone-documentos { --stage-ink: #dbc2ff; --stage-bg: #372a4d; }
-[data-theme="dark"] .tone-despacho { --stage-ink: #a9e6cf; --stage-bg: #213c38; }
-[data-theme="dark"] .tone-pos-venda { --stage-ink: #ffc0c8; --stage-bg: #422b3b; }
-[data-theme="dark"] .tone-estoque { --stage-ink: #9ce6ed; --stage-bg: #1c3c48; }
+[data-theme="dark"] .tone-despacho { --stage-ink: #b5cfff; --stage-bg: #243452; }
+[data-theme="dark"] .tone-pos-venda { --stage-ink: #ebc7ff; --stage-bg: #392647; }
+[data-theme="dark"] .tone-estoque { --stage-ink: #c1ccff; --stage-bg: #292f50; }
 
 [data-theme="dark"] :is(.skip, .routine-stage, .reference-card, .tutorial-nav > summary, .tutorial-nav nav) {
   background: var(--paper);
 }
-[data-theme="dark"] :is(.step summary:hover, .routine-stage-head:hover, .procedure-row:hover, .tutorial-steps .step[open] summary, .preparation[open] > summary) {
+[data-theme="dark"] :is(.tutorial-steps .step[open] summary, .preparation[open] > summary) {
   background: var(--hover);
 }
-[data-theme="dark"] :is(.tutorial-nav[open] > summary, .tutorial-nav > summary:hover, .preparation > summary:hover) {
+[data-theme="dark"] .tutorial-nav[open] > summary {
   background: var(--tint);
 }
 [data-theme="dark"] .tutorial-steps .step[open] { border-color: #547096; }
-[data-theme="dark"] .routine-hero {
-  border-color: var(--line);
-  background: linear-gradient(115deg, #253959, #1b2940 67%, var(--paper));
+[data-theme="dark"] .routine-hero-copy {
+  background:
+    radial-gradient(circle at 100% 130%, transparent 37%, #bfd9ff24 37.3% 37.6%, transparent 38% 48%, #bfd9ff24 48.3% 48.6%, transparent 49%),
+    linear-gradient(113deg, #1b2b51, #284786 83%);
 }
 [data-theme="dark"] .search-field { border-color: #566c8d; }
 [data-theme="dark"] .warehouse-options input:checked + span { color: #10203a; }
 [data-theme="dark"] .routine-stage[open] > .routine-stage-head .routine-icon { background: var(--paper); }
-[data-theme="dark"] .order-procedure-list .procedure-row-with-icon:hover { border-color: #7b5b44; background: #30272a; }
-[data-theme="dark"] .procedure-icon { color: #ffc58f; background: #422c25; }
-[data-theme="dark"] .flag-warning { color: #ffc58f; }
+[data-theme="dark"] .results-list .procedure-icon { color: #d9c2ff; background: #33264e; }
+[data-theme="dark"] .flag-warning { color: #d9c2ff; }
 [data-theme="dark"] .preparation { background: var(--paper); }
 [data-theme="dark"] .procedure[data-warehouse="sp"] .procedure-location { color: #b8d5ff; background: #263e61; }
 [data-theme="dark"] .procedure[data-warehouse="jacarei"] .procedure-location { color: #e0c9ff; background: #42305b; }
@@ -102,8 +101,8 @@
 [data-theme="dark"] :is(.tag-amazon, .tag-tiny) { color: #b8d5ff; background: #263e61; }
 [data-theme="dark"] .tag-tiktok { color: #e0c9ff; background: #42305b; }
 
-[data-theme="dark"] .orders-page { --orders-warm: #392b29; --orders-warm-line: #63493c; }
-[data-theme="dark"] .orders-heading-panel { background: linear-gradient(to right, #382b2b, var(--background)); }
+[data-theme="dark"] .orders-page { --orders-warm: #2d2447; --orders-warm-line: #51416e; }
+[data-theme="dark"] .orders-heading-panel { background: linear-gradient(to right, #30254a, var(--background)); }
 [data-theme="dark"] .orders-marker { background: #2c3c54; }
 [data-theme="dark"] .orders-collection-notice {
   border-color: #64404b;
@@ -130,7 +129,7 @@
   ::view-transition-group(root) { animation-duration: 470ms; }
 
   .theme-fade,
-  .theme-fade :is(body, a, .site-header, .routine-hero, .search-field, .warehouse-options, .hours-board, .routine-stage, .routine-stage-head, .procedure-icon, .procedure-location, .procedure-tag, .preparation, .step, .step summary, .reference-card, .tutorial-nav nav, .tutorial-nav summary, .orders-heading-panel, .orders-hours-group h3, .orders-collection-notice) {
+  .theme-fade :is(body, a, .site-header, .routine-hero, .routine-hero-copy, .search-field, .warehouse-options, .hours-board, .routine-stage, .routine-stage-head, .procedure-icon, .procedure-location, .procedure-tag, .preparation, .step, .step summary, .reference-card, .tutorial-nav nav, .tutorial-nav summary, .orders-heading-panel, .orders-hours-group h3, .orders-collection-notice) {
     transition: background-color 370ms ease, border-color 370ms ease, color 370ms ease;
   }
 }
