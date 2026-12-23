@@ -559,3 +559,35 @@ a.platform-card:active { translate:0 1px }
 .platform-card { box-shadow:0 3px 0 color-mix(in srgb,var(--platform),var(--paper) 40%) }
 .platform-ml .platform-icon { color:#2d3277 }
 a.platform-card { cursor:pointer }
+
+/* Agenda de SP */
+.guide-page.routine-home .operations .hours-strip {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 10px;
+}
+.guide-page.routine-home .operations .hours-strip a {
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: 4px;
+  padding: 12px;
+  min-block-size: 68px;
+  border: 1px solid #617095;
+  border-radius: 8px;
+  background: #253458;
+}
+.guide-page.routine-home .operations .hours-strip a::before,
+.guide-page.routine-home .operations .hours-strip a::after {
+  content: none;
+}
+.guide-page.routine-home .operations .hours-strip a strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.2rem;
+}
+.guide-page.routine-home .operations .hours-strip a.is-next-schedule {
+  background: #394d7e;
+  border-color: #c6baff;
+}
+.guide-page.routine-home .operations .hours-strip a:hover {
+  background: #344678;
+  border-color: #c6baff;
+}

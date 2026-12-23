@@ -22,13 +22,15 @@ function highlightNextSchedule() {
     : scheduleEntries.find((entry) => entry.dataset.event >= todayTime);
 
   for (const entry of scheduleEntries)
-    entry.classList.toggle("is-next-schedule", entry === next);
+    entry.classList.toggle("is-next-schedule", Boolean(next && entry.dataset.event === next.dataset.event));
 
   scheduleLabel.hidden = false;
   if (next) {
     const time = next.dataset.event.replace(":", "h");
-    const description =
-      next.dataset.short || next.querySelector("dd, span").textContent.trim();
+    const description = scheduleEntries
+      .filter((entry) => entry.dataset.event === next.dataset.event)
+      .map((entry) => entry.dataset.short || entry.querySelector("dd, span").textContent.trim())
+      .join(" / ");
     const prefix =
       scheduleLabel.dataset.nextSchedule === "compact"
         ? "Próximo · "
