@@ -101,7 +101,7 @@
     scale: .97;
     transition-duration: 75ms;
   }
-  html:not(.theme-fade) .guide-page summary:not([inert], .routine-stage-head):active {
+  html:not(.theme-fade) .guide-page summary:not([inert], .routine-stage-head, .tutorial-steps .step > summary):active {
     scale: .988;
     transition-duration: 75ms;
   }
@@ -379,49 +379,46 @@
 }
 
 .guide-page .sidebar-toggle { display: none; }
-.guide-sidebar-controls { display: flex; align-items: center; gap: .45rem; }
+.guide-sidebar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem;
+  min-inline-size: 0;
+}
+.guide-sidebar-heading > .brand { min-inline-size: 0; margin: 0; }
 @media (max-width: 63.999rem) {
-  .guide-page .header-inner:has(.guide-sidebar-controls) > .brand { margin-inline-end: auto; }
+  .guide-sidebar-heading { margin-inline-end: auto; }
 }
 @media (min-width: 64rem) {
-  .guide-sidebar-controls { margin-block-start: auto; justify-content: space-between; }
+  .guide-sidebar-heading { min-block-size: 3.25rem; }
   .guide-page .sidebar-toggle {
     display: grid;
     place-items: center;
-    position: relative;
+    translate: 0 -4px;
     inline-size: 2.75rem;
     block-size: 2.75rem;
     flex: none;
     padding: 0;
     border: 0;
-    border-radius: 2rem;
+    border-radius: .65rem;
     background: transparent;
     color: var(--blue-dark);
   }
-  .guide-page .sidebar-toggle::before {
-    position: absolute;
-    inset: 50% 0 auto;
-    block-size: 2rem;
-    translate: 0 -50%;
-    border: 1px solid var(--line);
-    border-radius: 2rem;
-    background: var(--background);
-    content: "";
-  }
   .sidebar-toggle svg {
-    position: relative;
-    inline-size: 1.05rem;
+    inline-size: 1.15rem;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  .guide-page .sidebar-toggle:hover::before { background: var(--tint); border-color: var(--interaction-border, var(--blue)); }
+  .guide-page .sidebar-toggle:hover { background: var(--guide-subtle); }
   [data-sidebar-collapsed] .guide-page { --sidebar-width: 4rem; }
-  [data-sidebar-collapsed] .guide-page .header-inner > :not(.guide-sidebar-controls) { display: none; }
-  [data-sidebar-collapsed] .guide-sidebar-controls { justify-content: center; }
-  [data-sidebar-collapsed] .guide-sidebar-controls .theme-switch { display: none; }
+  [data-sidebar-collapsed] .guide-page .header-inner { padding-inline: .625rem; }
+  [data-sidebar-collapsed] .guide-page .header-inner > :not(.guide-sidebar-heading),
+  [data-sidebar-collapsed] .guide-sidebar-heading > .brand { display: none; }
+  [data-sidebar-collapsed] .guide-sidebar-heading { justify-content: center; }
   [data-sidebar-collapsed] .sidebar-toggle svg { scale: -1 1; }
 }
 
@@ -432,8 +429,8 @@
   .sidebar-in-motion .guide-page .site-header {
     transition: inline-size 260ms cubic-bezier(.22, .72, .24, 1);
   }
-  .sidebar-in-motion:not([data-sidebar-collapsed]) .header-inner > :is(.brand, .guide-navigation, .tutorial-nav),
-  .sidebar-in-motion:not([data-sidebar-collapsed]) .guide-sidebar-controls .theme-switch {
+  .sidebar-in-motion:not([data-sidebar-collapsed]) .header-inner > :is(.guide-navigation, .tutorial-nav),
+  .sidebar-in-motion:not([data-sidebar-collapsed]) .guide-sidebar-heading > .brand {
     animation: sidebar-content-in 175ms ease-out 85ms backwards;
   }
   @keyframes sidebar-content-in {

@@ -411,3 +411,20 @@
 @media (max-width: 30rem) {
   .orders-page .orders-hero .tutorial-icon { inline-size: 2.25rem; block-size: 2.25rem; }
 }
+
+.orders-page .tutorial-favorite {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline-end: 2.7rem;
+  translate: 0 .6rem;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 0;
+  border-radius: .5rem;
+  color: var(--stage-ink);
+  background: var(--stage-bg);
+  font-size: 1.25rem;
+}
+.orders-page .tutorial-favorite-row { position: relative; }
+.orders-page .tutorial-steps .has-tutorial-favorite > summary > :nth-child(2) { margin-inline-end: 2.75rem; }

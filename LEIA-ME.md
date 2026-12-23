@@ -32,3 +32,22 @@ Nas descrições dos cabeçalhos, use quebras de linha entre ideias completas. Q
 
 Confirme a vigência dos horários do Flex de dezembro, a orientação da equipe sobre a nota do Flex, a data pedida no controle de reembolso e os marcadores e depósitos usados na reposição. Revise os textos e prints para remover dados de clientes, pedidos reais e informações internas que não devem ficar públicas.
 
+
+## Manutenção da branch de revisão
+
+Use Node 26 e npm com Chrome instalado. Execute na raiz do projeto.
+
+~~~sh
+npm ci --ignore-scripts
+npm run build
+npm test
+npm run dev
+~~~
+
+Abra http://127.0.0.1:4190/ na máquina local. Para usar Edge no PowerShell, defina $env:CHANNEL="msedge" antes de npm test. Os testes usam um perfil temporário. As imagens comparativas e buscas ficam em evidencias, fora do Git. Para repetir a medição, exporte o commit 9586888 em evidencias/base e execute node medir.mjs no mesmo ambiente. Compare a lista de alterações com git diff --stat main...HEAD.
+
+Use pedidos.tailwind.css como fonte. O build recompila pedidos.css e gera catalogo.js a partir das linhas data-procedure da home e dos alvos. Mantenha os IDs. A chave data-paused no details continua mandando na disponibilidade. Não reative apenas retirando o atributo sem validar resumo, estilos, links e autorização editorial. Os avisos data-editorial são gerados. Recompile mesmo quando só alterar HTML. O script build:pedidos-imagens é legado e não participa do build de produção.
+
+Em horarios.html, mantenha data-key estável, atualize data-event, datetime, texto visível e data-short juntos somente após autorização. Recompile e confira as duas páginas, os textos dos tutoriais e o PDF separadamente. O relógio usa São Paulo. Sem validação de calendário de feriados, confirme a vigência em dias especiais. Não deduza execução de uma tarefa pela passagem do horário.
+
+Antes de publicar, confirme a classificação dos dados, rode testes e confira git diff após repetir o build. Em revisão por pull request, exigir instalação limpa, build, verificação de arquivos gerados e testes. Não enviar evidencias, node_modules, cópias de teste nem documentos internos sem aprovação. Manter o subcaminho /guia-barganhamix/ ou adaptar 404.html. Publicar apenas com aprovação explícita e pelo fluxo autorizado do repositório. Para voltar atrás, usar a versão anteriormente aprovada em nova branch ou reverter os commits selecionados em ordem inversa, repetir os testes e pedir revisão. Não reescrever histórico.

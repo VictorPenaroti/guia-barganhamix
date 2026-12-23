@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulte como separar pedidos, imprimir etiquetas, gerenciar estoque e cadastrar produtos na Tiny.">
+  <title>Tiny - Olist | Guia BarganhaMix</title>
+  <link rel="icon" type="image/png" href="imagens/favicon.png">
+  <script src="tema.js?v=6"></script>
+  <script src="catalogo.js?v=20" defer></script>
+  <script src="consulta.js?v=15" defer></script>
+  <link rel="stylesheet" href="estilos.css?v=8">
+  <link rel="stylesheet" href="tutoriais.css?v=7">
+  <link rel="stylesheet" href="pedidos.css?v=7">
+  <link rel="stylesheet" href="tema.css?v=6">
+  <link rel="stylesheet" href="interacoes.css?v=20">
+  <script src="imagem.js?v=3" defer></script>
+  <script src="pedidos-passos.js?v=21" defer></script>
+  <link rel="stylesheet" href="guia.css?v=18">
+  <link rel="stylesheet" href="informacoes.css?v=15">
+</head>
+<body class="guide-page tutorial-page tone-pedido orders-page tiny-page">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html"><span class="book-mark" aria-hidden="true"><span></span></span><span>Guia BarganhaMix</span></a>
+      <nav class="guide-navigation" aria-label="Navegação do guia">
+        <a href="informacoes-basicas.html"><svg class="topic-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v15M12 7C9 4 5 4 2 5v14c4-1 7-1 10 2 3-3 6-3 10-2V5c-3-1-7-1-10 2Z"/></svg><span>Informações básicas</span></a>
+        <a href="tiny.html" aria-current="page"><svg class="topic-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v12H3zM12 16v4M8 20h8"/></svg><span>Tiny - Olist</span></a>
+        <a href="mercado-livre.html"><svg class="topic-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 10 4-5 4 2m12 3-4-5-3 1h-3l-4 4a2 2 0 0 0 3 2l2-2 6 6a1.5 1.5 0 0 1-2 2l-3-3m3 3a1.5 1.5 0 0 1-2 2l-3-3m3 3a1.5 1.5 0 0 1-2 2l-7-7-2-2m16 2 2-2"/></svg><span>Mercado Livre</span></a>
+        <a href="em-preparacao.html"><svg class="topic-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5m-9 5v8M7 5l9 5"/></svg><span>Amazon</span></a>
+        <a href="em-preparacao.html"><svg class="topic-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l2 14H3zM8 9V6a4 4 0 0 1 8 0v3"/></svg><span>Shopee</span></a>
+        <a href="gobots.html"><svg class="topic-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4zM8 10h.01M12 10h.01M16 10h.01"/></svg><span>GoBots</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell tutorial-main" id="conteudo" tabindex="-1" data-hide-review-note>
+    <header class="tutorial-heading orders-hero">
+      <div class="orders-hero-copy">
+        <h1>Tiny - Olist</h1>
+        <p class="orders-intro" id="quando-usar">Consulte os procedimentos de separação, impressão de etiquetas, estoque e cadastro de produtos na Tiny.</p>
+      </div>
+    </header>
+    <div class="tutorial-layout">
+      <section class="tutorial-steps" aria-labelledby="passo-a-passo">
+        <h2 id="passo-a-passo" tabindex="-1">Passo a passo</h2>
+        <div class="steps">
+          <details class="step" name="passos">
+            <summary><span class="step-number orders-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4ZM4 7l8 4 8-4m-8 4v10M8 5l8 4"/></svg></span><span>Separação de pedidos</span></summary>
+            <div class="step-body" id="separacao-tiny">
+              <nav class="tiny-shortcuts" aria-label="Atalhos do procedimento">
+                <a href="#localizar-pedidos-de-sp">Localizar pedidos</a>
+                <a href="#organizar-fila-separacao">Organizar a fila</a>
+                <a href="#gerar-pdf">Gerar lista</a>
+                <a href="#quantidades">Conferir itens</a>
+              </nav>
+              <ol class="tiny-instructions" role="list">
+                <li>
+                  <h3>Abra Separação na Tiny</h3>
+                  <p>Na barra lateral da Tiny, clique em <strong>ERP</strong>. Em <strong>Vendas</strong>, abra <strong>Separação</strong>.</p>
+                  <figure class="tutorial-print">
+                    <a class="print-link" href="imagens/pedidos/menu-separacao.png" aria-label="Ampliar imagem: Menu da Tiny com uma seta numerada para ERP e outra para Separação.">
+                      <img src="imagens/pedidos/menu-separacao.png" width="241" height="430" loading="lazy" alt="Menu da Tiny com uma seta numerada para ERP e outra para Separação.">
+                    </a>
+                    <figcaption>1. ERP. 2. Separação.</figcaption>
+                  </figure>
+                </li>
+                <li>
+                  <h3 class="step-subheading" id="localizar-pedidos-de-sp">Localize os pedidos de SP</h3>
+                  <p>Na aba <strong>Aguardando separação</strong>, filtre os pedidos de SP pela forma de envio e confira os marcadores. Monte um lote por modalidade, como <strong>Mercado Livre Flex</strong> ou <strong>Shopee SPX Entrega Rápida</strong>.</p>
+                  <figure class="tutorial-print">
+                    <a class="print-link" href="imagens/pedidos/localizar-pedidos.png" aria-label="Ampliar imagem: Tela com a aba Aguardando separação e o marcador Mercado Envios Flex numerados.">
+                      <img src="imagens/pedidos/localizar-pedidos.png" width="785" height="194" loading="lazy" alt="Tela com a aba Aguardando separação e o marcador Mercado Envios Flex numerados.">
+                    </a>
+                    <figcaption>1. Aguardando separação. 2. Marcador da modalidade.</figcaption>
+                  </figure>
+                </li>
+                <li>
+                  <h3 class="step-subheading" id="organizar-fila-separacao">Organize a fila para gerar a lista</h3>
+                  <p>Na rotina de SP, abra o menu de três pontos (<strong>…</strong>) do pedido. Em <strong>Alterar situação</strong>, selecione a opção <strong>Separado</strong>, identificada pela bolinha verde. Repita nos pedidos do mesmo lote que ainda estiverem fora da aba <strong>Separadas</strong>.</p>
+                  <figure class="tutorial-print">
+                    <a class="print-link" href="imagens/pedidos/marcar-como-separado.png" aria-label="Ampliar imagem: menu do pedido e bolinha verde Separado numerados.">
+                      <img src="imagens/pedidos/marcar-como-separado.png" width="284" height="332" loading="lazy" alt="1. Menu de três pontos do pedido. 2. Bolinha verde com a indicação Separado, em Alterar situação.">
+                    </a>
+                    <figcaption>1. Menu de três pontos. 2. Bolinha verde Separado.</figcaption>
+                  </figure>
+                  <p>Confira se os pedidos chegaram à aba <strong>Separadas</strong>. Neste fluxo, esse status organiza a fila no ERP. A conferência física vem depois, com a lista aberta no tablet.</p>
+                  <figure class="tutorial-print">
+                    <a class="print-link" href="imagens/pedidos/aba-separadas.png" aria-label="Ampliar imagem: Aba Separadas, marcador Mercado Envios Flex e caixa de seleção do pedido numerados.">
+                      <img src="imagens/pedidos/aba-separadas.png" width="696" height="148" loading="lazy" alt="Aba Separadas, marcador Mercado Envios Flex e caixa de seleção do pedido numerados.">
+                    </a>
+                    <figcaption>1. Aba Separadas. 2. Marcador Flex. 3. Caixa de seleção do pedido.</figcaption>
+                  </figure>
+                </li>
+                <li id="gerar-pdf" tabindex="-1">
+                  <h3>Salve a lista de separação em PDF</h3>
+                  <p>Na aba <strong>Separadas</strong>, marque somente os pedidos da modalidade que você vai conferir. Siga a numeração dos prints para gerar um PDF por lote.</p>
+                  <figure class="tutorial-print">
+                    <a class="print-link" href="imagens/pedidos/imprimir-separacao.png" aria-label="Ampliar imagem: Barra inferior da Tiny com o botão Imprimir separação destacado.">
+                      <img src="imagens/pedidos/imprimir-separacao.png" width="207" height="65" loading="lazy" alt="Barra inferior da Tiny com o botão Imprimir separação destacado.">
+                    </a>
+                    <figcaption>1. Clique em <strong>Imprimir separação</strong> na barra inferior.</figcaption>
+                  </figure>
+                  <figure class="tutorial-print">
+                    <a class="print-link" href="imagens/pedidos/painel-imprimir.png" aria-label="Ampliar imagem: Painel lateral Imprimir separação com a ordenação Conforme selecionado na listagem e o botão Imprimir.">
+                      <img src="imagens/pedidos/painel-imprimir.png" width="279" height="205" loading="lazy" alt="Painel lateral Imprimir separação com a ordenação Conforme selecionado na listagem e o botão Imprimir.">
+                    </a>
+                    <figcaption>2. Mantenha <strong>Conforme selecionado na listagem</strong> e clique em <strong>Imprimir</strong>.</figcaption>
+                  </figure>
+                  <figure class="tutorial-print">
+                    <a class="print-link" href="imagens/pedidos/previa-lista.png" aria-label="Ampliar imagem: Prévia da lista com o botão Imprimir no topo e as colunas de código e quantidade destacadas.">
+                      <img src="imagens/pedidos/previa-lista.png" width="702" height="253" loading="lazy" alt="Prévia da lista com o botão Imprimir no topo e as colunas de código e quantidade destacadas.">
+                    </a>
+                    <figcaption>3. Na prévia, clique em <strong>Imprimir</strong> no topo.</figcaption>
+                  </figure>
+                  <figure class="tutorial-print">
+                    <a class="print-link" href="imagens/pedidos/salvar-pdf.png" aria-label="Ampliar imagem: Janela de impressão do navegador com o destino Salvar como PDF e o botão Salvar destacados.">
+                      <img src="imagens/pedidos/salvar-pdf.png" width="389" height="414" loading="lazy" alt="Janela de impressão do navegador com o destino Salvar como PDF e o botão Salvar destacados.">
+                    </a>
+                    <figcaption>4. Em <strong>Destino</strong>, escolha <strong>Salvar como PDF</strong>. 5. Clique em <strong>Salvar</strong>.</figcaption>
+                  </figure>
+                </li>
+                <li id="quantidades" tabindex="-1">
+                  <h3>Confira fisicamente os itens do lote</h3>
+                  <p>Salve o PDF na pasta da data no <strong>OneDrive</strong>. Depois que o arquivo sincronizar, abra a lista no tablet e confira o SKU e a quantidade de cada item. Se houver divergência, resolva antes de iniciar a embalagem no ERP.</p>
+                  <p><a href="informacoes-basicas.html#processo-de-embalar"><strong>Ver como conferir o SKU e embalar o pedido</strong></a></p>
+                </li>
+              </ol>
+              <p><a href="#impressao-etiqueta">Continuar para embalagem e impressão de etiqueta</a></p>
+              <p class="tiny-sources">Central de Ajuda da Olist · <a href="https://ajuda.olist.com/separacao-de-produtos/separacao">Separação e embalagem</a></p>
+              <div class="orders-step-end">
+                <button type="button" data-collapse-step aria-label="Recolher tutorial" hidden></button>
+              </div>
+            </div>
+          </details>
+          <details class="step" name="passos">
+            <summary><span class="step-number orders-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h9l7 7-8 8-8-8V5Zm5 5h.01"/></svg></span><span>Impressão de etiqueta</span></summary>
+            <div class="step-body" id="impressao-etiqueta">
+              <ol class="tiny-instructions" role="list">
+                <li>
+                  <h3 class="step-subheading" id="embalar-na-tiny">Confira se o lote precisa passar pela geração de nota fiscal</h3>
+                  <p>Na rotina de expedição da BarganhaMix, pule a etapa <strong>Gerar notas fiscais</strong> na Tiny apenas para <strong>Mercado Livre Flex</strong>, <strong>Envios Agora</strong> e <strong>Shopee Turbo</strong>. Para as demais modalidades, confira se a nota já está vinculada. Se ainda precisar gerá-la, selecione os pedidos na separação e clique em <strong>Gerar notas fiscais</strong> antes de iniciar a embalagem.</p>
+                  <p>Essa orientação trata da etapa no ERP. Em caso de dúvida sobre a exigência de nota fiscal para o pedido, confirme com o responsável fiscal antes de despachar.</p>
+                  
+                </li>
+                <li>
+                  <h3>Inicie a embalagem no ERP</h3>
+                  <p>Depois da conferência física, volte à aba <strong>Separadas</strong>. Selecione os mesmos pedidos do PDF e clique em <strong>Embalar pedidos</strong>. As confirmações nos prints podem variar conforme a configuração da expedição.</p>
+                  <figure class="tutorial-print">
+                    <a class="print-link" href="imagens/pedidos/embalar-pedidos.png" aria-label="Ampliar imagem: Recortes da aba Separadas e da barra inferior, com a seleção e Embalar pedidos destacados.">
+                      <img src="imagens/pedidos/embalar-pedidos.png" width="674" height="206" loading="lazy" alt="Recortes da aba Separadas e da barra inferior, com a seleção e Embalar pedidos destacados.">
+                    </a>
+                    <figcaption>1. Selecione os mesmos pedidos do PDF. 2. Clique em <strong>Embalar pedidos</strong> na barra inferior.</figcaption>
+                  </figure>
+                  <figure class="tutorial-print">
+                    <a class="print-link" href="imagens/pedidos/criar-expedicoes.png" aria-label="Ampliar imagem: Confirmação Criar e concluir expedições, com Continuar em destaque.">
+                      <img src="imagens/pedidos/criar-expedicoes.png" width="452" height="182" loading="lazy" alt="Confirmação Criar e concluir expedições, com Continuar em destaque.">
+                    </a>
+                    <figcaption>3. Em <strong>Criar e concluir expedições</strong>, clique em <strong>Continuar</strong> se a mensagem aparecer.</figcaption>
+                  </figure>
+                  <figure class="tutorial-print">
+                    <a class="print-link" href="imagens/pedidos/listas-postagem.png" aria-label="Ampliar imagem: Painel Listas de postagem com Continuar numerado e um exemplo de postagem com erro.">
+                      <img src="imagens/pedidos/listas-postagem.png" width="428" height="224" loading="lazy" alt="Painel Listas de postagem com Continuar numerado e um exemplo de postagem com erro.">
+                    </a>
+                    <figcaption>4. Em <strong>Listas de postagem</strong>, clique em <strong>Continuar</strong> se estiver tudo em ordem. Se houver erro, abra <strong>Detalhes</strong> e verifique a pendência antes de prosseguir.</figcaption>
+                  </figure>
+                </li>
+                <li id="etiqueta-tiny" tabindex="-1">
+                  <h3>Confira o pedido e imprima a etiqueta</h3>
+                  <p>Em <strong>Embalagem de produtos</strong>, faça a segunda conferência da descrição, do SKU e da quantidade antes de fechar o pacote.</p>
+                  <figure class="tutorial-print">
+                    <a class="print-link" href="imagens/pedidos/conferir-etiqueta.png" aria-label="Ampliar imagem: Tela Embalagem de produtos com a linha do pedido e o botão de mais numerados.">
+                      <img src="imagens/pedidos/conferir-etiqueta.png" width="797" height="303" loading="lazy" alt="Tela Embalagem de produtos com a linha do pedido e o botão de mais numerados.">
+                    </a>
+                    <figcaption>1. Abra o pedido. 2. Clique em <strong>+</strong> para registrar cada unidade conferida até completar a quantidade indicada.</figcaption>
+                  </figure>
+                  <p>Com a conferência concluída, imprima a <strong>etiqueta de envio</strong> pela opção da transportadora ou da integração usada no pedido. Se a impressão automática estiver configurada para esse envio, confira se a etiqueta saiu antes de solicitar outra impressão.</p>
+                  <p>Antes de colar a etiqueta, compare a identificação do pedido na etiqueta com o pedido aberto no ERP e com o pacote que acabou de conferir. Se a etiqueta não aparecer ou a impressora falhar, consulte <a href="etiquetas-ocorrencias.html#impressora">Problemas de impressão de etiqueta</a>.</p>
+                </li>
+              </ol>
+              <p class="tiny-sources">Central de Ajuda da Olist · <a href="https://ajuda.olist.com/separacao-de-produtos/separacao">Geração de notas na separação</a> · <a href="https://ajuda.olist.com/expedicao/printnode">PrintNode</a> · <a href="https://ajuda.olist.com/expedicao/impressao-automatica-no-erp">Impressão automática no ERP</a></p>
+              <div class="orders-step-end">
+                <button type="button" data-collapse-step aria-label="Recolher tutorial" hidden></button>
+              </div>
+            </div>
+          </details>
+          <details class="step" name="passos">
+            <summary><span class="step-number orders-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4ZM4 7l8 4 8-4m-8 4v10"/></svg></span><span>Gerenciar estoque</span></summary>
+            <div class="step-body" id="gerenciar-estoque">
+              <ol class="tiny-instructions" role="list">
+                <li>
+                  <h3>Abra Controle de Estoques</h3>
+                  <p>No menu <strong>Suprimentos</strong>, selecione <strong>Controle de Estoques</strong>.</p>
+                  
+                </li>
+                <li>
+                  <h3>Abra o inventário</h3>
+                  <p>No topo da tela, selecione <strong>Inventário de estoque</strong>.</p>
+                  
+                </li>
+                <li>
+                  <h3>Selecione Gerar inventário</h3>
+                  <p>Na página <strong>Inventário de estoque</strong>, selecione <strong>Gerar inventário</strong>.</p>
+                  
+                </li>
+                <li>
+                  <h3>Escolha o depósito e gere a lista</h3>
+                  <p>No campo <strong>Depósitos</strong>, escolha o depósito onde foi feita a contagem física e clique em <strong>Gerar</strong>. O print usa <strong>Estoque SP</strong> como exemplo.</p>
+                  
+                </li>
+                <li>
+                  <h3>Informe as quantidades</h3>
+                  <p>Com o inventário aberto, clique em <strong>Informar quantidades</strong> e digite o total contado para cada SKU que você vai ajustar. O inventário registra um balanço, por isso o valor informado passa a ser o saldo do item no depósito. Um campo vazio mantém o saldo anterior.</p>
+                  <p><strong>Dica.</strong> Use <kbd>Ctrl</kbd> + <kbd>F</kbd> para localizar o SKU ou o nome entre os produtos exibidos na página.</p>
+                  
+                </li>
+                <li>
+                  <h3>Salve as quantidades</h3>
+                  <p>Revise o depósito, os SKUs e as quantidades antes de clicar em <strong>Salvar quantidades</strong>. Depois, consulte o saldo no mesmo depósito para verificar o ajuste.</p>
+                  
+                </li>
+              </ol>
+              <p class="tiny-sources">Central de Ajuda da Olist · <a href="https://ajuda.olist.com/gestao-de-estoque/como-fazer-o-inventario-de-estoque-gerar-importar-planilha-ou-importar-por-coletor">Inventário de estoque</a></p>
+            </div>
+          </details>
+          <details class="step" name="passos">
+            <summary><span class="step-number orders-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4ZM4 7l8 4 8-4m-8 4v10m3-11v4m-2-2h4"/></svg></span><span>Cadastro de produto</span></summary>
+            <div class="step-body" id="cadastrar-produto">
+              <ol class="tiny-instructions" role="list">
+                <li>
+                  <h3>Verifique o SKU e abra o cadastro</h3>
+                  <p>No menu da Tiny, abra <strong>Cadastros → Produtos</strong>. Pesquise pelo nome ou pelo SKU para conferir se o produto já existe. Se precisar criar um cadastro, clique em <strong>Incluir produto</strong>.</p>
+                  
+                </li>
+                <li>
+                  <h3>Consulte a ficha do produto no Nexo</h3>
+                  <p>Acesse a <a href="https://barganha-mix-dash.marketingbarganhamix.workers.dev/produtos" target="_blank" rel="noopener">lista de produtos no Nexo (abre em outra aba)</a>. Localize o produto pelo <strong>SKU</strong> ou nome e confira se a ficha corresponde ao produto que você vai cadastrar.</p>
+                  
+                </li>
+                <li>
+                  <h3>Preencha os dados gerais</h3>
+                  <p>Em <strong>Tipo do Produto</strong>, escolha <strong>Simples</strong> para um item sem opções, <a href="#produto-com-variacoes">Com variações</a> para um produto com opções como cor, ou <a href="#produto-kit">Kit</a> para um conjunto de itens vendidos juntos. Complete os campos comuns antes de preencher a aba do tipo escolhido.</p>
+                  
+                  <p>Copie da ficha do Nexo o nome, o SKU, o código de barras (EAN/GTIN), o NCM, o CEST e os demais dados aplicáveis. Use os padrões da BarganhaMix abaixo e confirme com a equipe se a ficha trouxer uma classificação fiscal diferente ou incompleta.</p>
+                  <ul>
+                    <li>Em <strong>Origem do produto</strong>, selecione <strong>2 – Estrangeira</strong>.</li>
+                    <li>Em <strong>Unidade de medida</strong>, informe <strong>Un</strong>.</li>
+                  </ul>
+                  
+                </li>
+                <li>
+                  <h3>Preencha as medidas</h3>
+                  <p>Em <strong>Dimensões e peso</strong>, transfira as medidas para os campos correspondentes. No Nexo, <strong>A × C × L</strong> significa altura, comprimento e largura. Se o peso estiver em gramas, converta para quilos antes de preencher a Tiny. Por exemplo, 915 g correspondem a 0,915 kg.</p>
+                  <p>Use o peso correspondente a cada campo. Se a ficha trouxer um único valor sem identificar se é peso líquido ou bruto, confirme com a equipe. Informe <strong>1</strong> em <strong>Nº de volumes</strong>, conforme o padrão da BarganhaMix.</p>
+                  
+                  <p>Se o produto for simples, revise os dados e clique em <strong>Salvar</strong>. Se for um <a href="#produto-com-variacoes">produto com variações</a> ou um <a href="#produto-kit">kit</a>, complete a aba correspondente antes de salvar o cadastro.</p>
+                </li>
+              </ol>
+              <h3 class="step-subheading" id="produto-com-variacoes">Produto com variações</h3>
+              <ol class="tiny-instructions" role="list">
+                <li>
+                  <h3>Cadastre o produto pai e informe as cores</h3>
+                  <p>Escolha <strong>Com variações</strong> em <strong>Tipo do Produto</strong>. Use o SKU do produto pai no cadastro principal. Por exemplo, <code>bmf1068</code> identifica o produto pai e fica fora da grade de variações.</p>
+                  <p>Abra a aba <strong>Variações</strong> e informe todas as cores no campo <strong>Cor</strong>. Separe os valores por vírgula ou pressione <kbd>Tab</kbd> após cada cor.</p>
+                  
+                </li>
+                <li>
+                  <h3>Preencha o SKU de cada cor</h3>
+                  <p>Na <strong>Grade das variações</strong>, clique em <strong>Editar</strong> na linha de cada cor. Consulte o <a href="https://barganha-mix-dash.marketingbarganhamix.workers.dev/produtos" target="_blank" rel="noopener">Nexo (abre em outra aba)</a> para obter o SKU exato. Por exemplo, <code>bmf1068preto</code> para Preto e <code>bmf1068rosa</code> para Rosa.</p>
+                  
+                  <p>No formulário da variação, preencha <strong>Código (SKU)</strong> e clique em <strong>Salvar</strong>. Repita para as demais cores. Na grade, confira se cada linha tem o SKU da cor correta e salve o cadastro do produto pai.</p>
+                  
+                </li>
+              </ol>
+              <h3 class="step-subheading" id="produto-kit">Produto do tipo kit</h3>
+              <ol class="tiny-instructions" role="list">
+                <li>
+                  <h3>Selecione Kit</h3>
+                  <p>Em <strong>Tipo do Produto</strong>, selecione <strong>Kit</strong> e abra a aba <strong>Kits</strong>.</p>
+                </li>
+                <li>
+                  <h3>Adicione os produtos e as quantidades</h3>
+                  <p>Clique em <strong>Adicionar produto no kit</strong>. Em <strong>Produto / Código (SKU)</strong>, selecione o SKU exato do componente, incluindo a variação quando aplicável. Informe quantas unidades desse item entram em um kit e clique em <strong>Salvar</strong> na linha. Repita para cada componente.</p>
+                  
+                  <p>Confira a composição e salve o cadastro do kit.</p>
+                </li>
+              </ol>
+              <p class="tiny-sources">Central de Ajuda da Olist · <a href="https://ajuda.olist.com/pt_BR/produtos/modulo-de-produtos">Campos do cadastro de produtos</a> · <a href="https://ajuda.olist.com/produtos/acoes-em-lote-e-gerenciamento-de-produtos">Edição de variações</a></p>
+            </div>
+          </details>
+          <details class="step" name="passos">
+            <summary><span class="step-number orders-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 11a8 8 0 0 1 13.7-5.7L21 9m0-5v5h-5M20 13a8 8 0 0 1-13.7 5.7L3 15m0 5v-5h5"/></svg></span><span>Importar e sincronizar anúncios</span></summary>
+            <div class="step-body" id="sincronizar-anuncios">
+              <ol class="tiny-instructions" role="list">
+                <li>
+                  <h3>Abra Anúncios e escolha a plataforma</h3>
+                  <p>No menu da Tiny, abra <strong>Cadastros → Anúncios</strong>. No cartão da plataforma desejada, clique em <strong>Gerenciar</strong>. Os prints deste guia mostram a Shopee como exemplo.</p>
+                  
+                  
+                </li>
+                <li>
+                  <h3>Inicie a importação dos anúncios novos</h3>
+                  <p>Clique em <strong>Importar anúncios</strong>. Selecione <strong>Somente os anúncios novos</strong> e clique em <strong>Prosseguir</strong> no rodapé.</p>
+                  
+                  
+                </li>
+                <li>
+                  <h3>Aguarde e abra o relacionamento</h3>
+                  <p>A importação pode levar alguns minutos. Quando a Tiny mostrar que a importação foi concluída, clique em <strong>Relacionar estes anúncios aos seus produtos</strong>, no rodapé.</p>
+                  
+                  
+                </li>
+                <li>
+                  <h3>Relacione somente pelo SKU</h3>
+                  <p>Selecione <strong>Possuem o mesmo código (SKU)</strong> como critério e prossiga. Aguarde o resumo para saber se o relacionamento foi concluído.</p>
+                  
+                  
+                </li>
+                <li>
+                  <h3>Compare os dois SKUs na listagem</h3>
+                  <p>Volte à listagem da plataforma. Na linha do anúncio, confira se o código da coluna <strong>SKU</strong> é idêntico ao da coluna <strong>SKU (produto)</strong>. Se o segundo campo estiver vazio ou os códigos forem diferentes, revise o vínculo antes de considerar a sincronização concluída.</p>
+                  
+                </li>
+              </ol>
+              <p class="tiny-sources">Central de Ajuda da Olist · <a href="https://ajuda.olist.com/cadastro-de-anuncios/anuncios">Importação e relacionamento de anúncios</a></p>            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog class="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-panel">
+    <header class="viewer-bar"><h2 id="viewer-title">Print do tutorial</h2><button type="button" data-close>Fechar</button></header>
+    <div class="viewer-scroll" tabindex="0"><img alt=""></div>
+    <div class="viewer-controls" aria-label="Controles de ampliação">
+      <button type="button" data-zoom-out aria-label="Reduzir imagem">−</button>
+      <output aria-live="polite">100%</output>
+      <button type="button" data-zoom-in aria-label="Ampliar imagem">+</button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

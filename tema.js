@@ -11,19 +11,22 @@
     }
   }
 
-  let theme = readTheme() === "dark" ? "dark" : "light";
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  let theme = readTheme() || (system.matches ? "dark" : "light");
   root.dataset.theme = theme;
 
-  document.addEventListener("DOMContentLoaded", () => {
-    const header = document.querySelector(".header-inner");
-    if (!header) return;
+  document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+      const header = document.querySelector(".header-inner");
+      if (!header) return;
 
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "theme-switch";
-    toggle.setAttribute("role", "switch");
-    toggle.setAttribute("aria-label", "Modo escuro");
-    toggle.innerHTML = `
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "theme-switch";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-label", "Modo escuro");
+      toggle.innerHTML = `
       <span class="theme-track" aria-hidden="true">
         <span class="theme-thumb">
           <svg class="theme-sun" viewBox="0 0 24 24" focusable="false">
@@ -37,96 +40,109 @@
         </span>
       </span>`;
 
-    function applyTheme() {
-      const dark = theme === "dark";
-      root.dataset.theme = theme;
-      toggle.setAttribute("aria-checked", String(dark));
-      toggle.title = dark ? "Ativar modo claro" : "Ativar modo escuro";
-    }
-
-    applyTheme();
-    header.append(toggle);
-
-    if (header.querySelector(".guide-navigation")) {
-      const sidebarKey = "barganhamix-sidebar";
-      const sidebarToggle = document.createElement("button");
-      sidebarToggle.type = "button";
-      sidebarToggle.className = "sidebar-toggle";
-      sidebarToggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m7-11-3 3 3 3"/></svg>';
-      const navigation = header.querySelector(".guide-navigation");
-      navigation.id = "guide-navigation";
-      sidebarToggle.setAttribute("aria-controls", navigation.id);
-      const controls = document.createElement("div");
-      controls.className = "guide-sidebar-controls";
-      controls.append(toggle, sidebarToggle);
-      header.append(controls);
-
-      function setSidebar(collapsed) {
-        root.toggleAttribute("data-sidebar-collapsed", collapsed);
-        sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
-        const label = collapsed ? "Expandir barra lateral" : "Recolher barra lateral";
-        sidebarToggle.setAttribute("aria-label", label);
-        sidebarToggle.title = label;
+      function applyTheme() {
+        const dark = theme === "dark";
+        root.dataset.theme = theme;
+        toggle.setAttribute("aria-checked", String(dark));
+        toggle.title = dark ? "Ativar modo claro" : "Ativar modo escuro";
       }
 
-      function restoreSidebar() {
-        try {
-          setSidebar(localStorage.getItem(sidebarKey) === "collapsed");
-        } catch {
-          setSidebar(false);
-        }
-      }
-
-      sidebarToggle.addEventListener("click", () => {
-        root.classList.add("sidebar-in-motion");
-        const collapsed = !root.hasAttribute("data-sidebar-collapsed");
-        setSidebar(collapsed);
-        try {
-          localStorage.setItem(sidebarKey, collapsed ? "collapsed" : "expanded");
-        } catch {
-          // The current page still responds to the toggle.
-        }
-      });
-      restoreSidebar();
-      window.addEventListener("pageshow", (event) => {
-        if (event.persisted) restoreSidebar();
-      });
-    }
-
-    const supportsFade = typeof document.startViewTransition === "function";
-    if (!supportsFade) root.classList.add("theme-fade");
-    let transition;
-
-    toggle.addEventListener("click", () => {
-      theme = theme === "dark" ? "light" : "dark";
-      try {
-        localStorage.setItem(key, theme);
-      } catch {
-        // Keep the current page usable without saving the preference.
-      }
-
-      if (!supportsFade || reducedMotion.matches) {
-        applyTheme();
-        return;
-      }
-
-      transition?.skipTransition();
-      transition = document.startViewTransition(applyTheme);
-    });
-
-    window.addEventListener("storage", (event) => {
-      if (event.key !== key && event.key !== null) return;
-      theme = event.newValue === "dark" ? "dark" : "light";
       applyTheme();
-    });
+      const navigation = header.querySelector(".guide-navigation");
+      const brand = header.querySelector(".brand");
+      if (navigation && brand) {
+        toggle.classList.add("sidebar-appearance");
+        toggle.setAttribute("aria-label", "Aparência — modo escuro");
+        toggle.insertAdjacentHTML("afterbegin", "<span>Aparência</span>");
+        navigation.append(toggle);
+        const sidebarKey = "barganhamix-sidebar";
+        const sidebarToggle = document.createElement("button");
+        sidebarToggle.type = "button";
+        sidebarToggle.className = "sidebar-toggle";
+        sidebarToggle.innerHTML =
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m7-11-3 3 3 3"/></svg>';
+        navigation.id = "guide-navigation";
+        sidebarToggle.setAttribute("aria-controls", navigation.id);
+        const controls = document.createElement("div");
+        controls.className = "guide-sidebar-heading";
+        brand.before(controls);
+        controls.append(brand, sidebarToggle);
 
-    window.addEventListener("pageshow", (event) => {
-      if (!event.persisted) return;
-      const savedTheme = readTheme();
-      if (savedTheme === "light" || savedTheme === "dark") {
-        theme = savedTheme;
-        applyTheme();
+        function setSidebar(collapsed) {
+          root.toggleAttribute("data-sidebar-collapsed", collapsed);
+          sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
+          const label = collapsed
+            ? "Expandir menu"
+            : "Recolher barra lateral";
+          sidebarToggle.setAttribute("aria-label", label);
+          sidebarToggle.title = label;
+        }
+
+        function restoreSidebar() {
+          try {
+            setSidebar(localStorage.getItem(sidebarKey) === "collapsed");
+          } catch {
+            setSidebar(false);
+          }
+        }
+
+        sidebarToggle.addEventListener("click", () => {
+          root.classList.add("sidebar-in-motion");
+          const collapsed = !root.hasAttribute("data-sidebar-collapsed");
+          setSidebar(collapsed);
+          try {
+            localStorage.setItem(
+              sidebarKey,
+              collapsed ? "collapsed" : "expanded",
+            );
+          } catch {
+            // The current page still responds to the toggle.
+          }
+        });
+        restoreSidebar();
+        window.addEventListener("pageshow", (event) => {
+          if (event.persisted) restoreSidebar();
+        });
+      } else {
+        header.append(toggle);
       }
-    });
-  }, { once: true });
+
+      const supportsFade = typeof document.startViewTransition === "function";
+      if (!supportsFade) root.classList.add("theme-fade");
+      let transition;
+
+      toggle.addEventListener("click", () => {
+        theme = theme === "dark" ? "light" : "dark";
+        try {
+          localStorage.setItem(key, theme);
+        } catch {
+          // Keep the current page usable without saving the preference.
+        }
+
+        if (!supportsFade || reducedMotion.matches) {
+          applyTheme();
+          return;
+        }
+
+        transition?.skipTransition();
+        transition = document.startViewTransition(applyTheme);
+      });
+
+      window.addEventListener("storage", (event) => {
+        if (event.key !== key && event.key !== null) return;
+        theme = event.newValue === "dark" ? "dark" : "light";
+        applyTheme();
+      });
+
+      window.addEventListener("pageshow", (event) => {
+        if (!event.persisted) return;
+        const savedTheme = readTheme();
+        if (savedTheme === "light" || savedTheme === "dark") {
+          theme = savedTheme;
+          applyTheme();
+        }
+      });
+    },
+    { once: true },
+  );
 })();

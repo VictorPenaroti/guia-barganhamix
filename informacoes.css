@@ -1,0 +1,332 @@
+:is(.basics-page, .tiny-page) .orders-hero { display:block; padding:clamp(20px,3vw,36px) }
+:is(.basics-page, .tiny-page) .orders-hero-copy { min-width:0 }
+:is(.basics-page, .tiny-page) .orders-hero .orders-intro { max-width:62ch; text-wrap:pretty }
+:is(.basics-page, .tiny-page) .step-body { padding-block:20px }
+.basics-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.basics-card { border:1px solid var(--line); border-radius:10px; padding:14px 16px; background:color-mix(in srgb,var(--paper),var(--tint) 45%); min-width:0 }
+.basics-card h3,.basics-subtitle { font-size:1rem; margin:0 0 6px }
+.basics-card :is(p,ul) { margin:0 }
+.basics-subtitle { margin-top:22px }
+.basics-rows { margin:0; border-block:1px solid var(--line) }
+.basics-rows > div { display:grid; grid-template-columns:minmax(115px, 1fr) minmax(0,3fr); gap:8px 16px; padding:10px 0 }
+.basics-rows > div + div { border-top:1px solid var(--line) }
+.basics-rows dt { font-weight:700 }
+.basics-rows small { display:block; color:var(--muted); font-weight:400 }
+.basics-rows dd { margin:0 }
+:is(.basics-page, .tiny-page) .step-body .basics-note { margin:16px 0 0; padding:10px 14px; border-inline-start:3px solid var(--blue); background:var(--tint); max-width:none }
+:is(.basics-page, .tiny-page) .step-body .basics-lead { margin:0 0 14px }
+@media(max-width:560px) {
+  .basics-grid { grid-template-columns:1fr }
+  .basics-rows > div { grid-template-columns:1fr; gap:2px }
+}
+
+.basics-account-image {
+  max-inline-size: 36rem;
+  margin: 18px 0 0;
+}
+.basics-account-image img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.review-cats {
+  position: relative;
+  max-inline-size: 370px;
+  margin: 16px 0 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.review-cats img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+.review-cats-labels {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.platform-preparation {
+  max-inline-size: 38rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  text-align: center;
+}
+.platform-preparation .review-cats { margin: 1rem auto; }
+
+/* Ajustes exclusivos de Informações básicas. */
+:is(.basics-page, .tiny-page) .tutorial-main {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vw, 24px);
+}
+:is(.basics-page, .tiny-page) .orders-hero {
+  order: -2;
+  margin: 0;
+  padding: clamp(20px, 3vw, 36px);
+}
+:is(.basics-page, .tiny-page) .orders-hero h1 {
+  max-inline-size: none;
+  font-size: clamp(1.85rem, 4vw, 2.85rem);
+  text-wrap: balance;
+}
+:is(.basics-page, .tiny-page) .orders-hero .orders-intro {
+  max-inline-size: 72ch;
+  margin-block: 8px 0;
+  line-height: 1.55;
+}
+:is(.basics-page, .tiny-page) .review-note[data-editorial] {
+  order: -1;
+  margin: 0;
+  padding: 8px 12px;
+}
+:is(.basics-page, .tiny-page) .tutorial-layout {
+  --panel-padding: clamp(12px, 2vw, 24px);
+}
+:is(.basics-page, .tiny-page) .tutorial-steps > h2 {
+  margin-block: 0 12px;
+}
+:is(.basics-page, .tiny-page) .tutorial-steps .steps {
+  gap: 8px;
+}
+:is(.basics-page, .tiny-page) .tutorial-steps .step > summary {
+  cursor: pointer;
+  padding-block: 7px;
+  min-block-size: 60px;
+}
+:is(.basics-page, .tiny-page) .tutorial-steps .step > summary:hover {
+  background: color-mix(in srgb, var(--paper), var(--tint) 62%);
+}
+:is(.basics-page, .tiny-page) .tutorial-steps .step > summary:focus-visible {
+  outline-offset: -3px;
+}
+:is(.basics-page, .tiny-page) .step-body {
+  padding-block: 16px 10px;
+  overflow-wrap: anywhere;
+}
+:is(.basics-page, .tiny-page) .step-body :is(p, li) {
+  line-height: 1.55;
+}
+:is(.basics-page, .tiny-page) .step-body :is(h3, h4) {
+  text-wrap: balance;
+}
+:is(.basics-page, .tiny-page) .step-body > :first-child:not(.review-tag) {
+  margin-block-start: 0;
+}
+.basics-page .review-cats {
+  inline-size: min(100%, 340px);
+}
+.basics-page .basics-card {
+  padding: 12px 14px;
+}
+.basics-page .basics-card h3 {
+  margin-block: 0 5px;
+}
+.basics-page .basics-card ul {
+  padding-inline-start: 1.15em;
+}
+.basics-page .basics-card .orders-marker {
+  max-inline-size: 100%;
+  white-space: normal;
+}
+.basics-accounts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+.basics-page .basics-account-image {
+  margin: 0;
+}
+.basics-page .basics-rows > div {
+  grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr);
+}
+.basics-page .orders-instructions > li {
+  padding-block: 14px;
+}
+.basics-page .orders-instructions > li:last-child {
+  padding-block-end: 0;
+}
+.basics-page .orders-instructions .tutorial-print {
+  max-inline-size: 44rem;
+  margin-block: 12px;
+}
+.basics-page .flex-protocol-guide {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+.basics-page .flex-protocol-guide > * {
+  min-inline-size: 0;
+}
+@media (max-width: 680px) {
+  .basics-accounts-grid, .basics-page .flex-protocol-guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 420px) {
+  .basics-page .basics-rows > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :is(.basics-page, .tiny-page) .tutorial-steps .step > summary {
+    column-gap: 6px;
+  }
+  :is(.basics-page, .tiny-page) .tutorial-steps .step > summary:has(> .review-tag):has(> .favorite-star) {
+    grid-template-columns: auto minmax(0, 1fr) 44px auto;
+  }
+  :is(.basics-page, .tiny-page) .tutorial-steps .step > summary:has(> .review-tag):has(> .favorite-star) > .review-tag {
+    grid-area: 2 / 2;
+    justify-self: start;
+  }
+  :is(.basics-page, .tiny-page) .tutorial-steps .step > summary:has(> .review-tag):has(> .favorite-star) > .favorite-star {
+    grid-area: 1 / 3 / span 2;
+  }
+  :is(.basics-page, .tiny-page) .tutorial-steps .step > summary:has(> .review-tag):has(> .favorite-star)::after {
+    grid-area: 1 / 4 / span 2;
+  }
+}
+
+.basics-page .basics-collection-grid > div > p:first-child {
+  margin-block-start: 0;
+}
+@media (min-width: 57rem) {
+  .basics-collection-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+  }
+  .basics-page .orders-instructions .basics-collection-grid .tutorial-print {
+    margin-block: 0;
+  }
+}
+
+.collection-sheet {
+  margin: 12px 0;
+  max-inline-size: 31rem;
+}
+.collection-sheet-preview {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.collection-sheet-preview img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+.collection-sheet-preview svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.stock-print {
+  display: grid;
+  justify-items: start;
+  gap: .4rem;
+}
+
+.stock-print-crop {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: min(100%, var(--crop-width));
+  aspect-ratio: var(--crop-ratio);
+  border-radius: .5rem;
+  outline: 1px solid var(--line);
+}
+
+.print-link:has(.stock-print) { width: 100%; }
+
+.stock-print .stock-print-crop img {
+  position: absolute;
+  inset: var(--raster-y) auto auto var(--raster-x);
+  width: var(--raster-width);
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.stock-print-mark {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid #82b4ff;
+  border-radius: .3rem;
+  box-shadow: 0 0 0 1px #0d2b66;
+}
+
+.stock-print-mark b {
+  position: absolute;
+  inset: 50% auto auto 0;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  aspect-ratio: 1;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: var(--tiny-brand);
+  color: #fff;
+  font-size: .75rem;
+  line-height: 1;
+}
+
+.viewer-scroll > img[hidden] { display: none; }
+.viewer-scroll > .stock-print {
+  width: var(--image-width, 100%);
+  min-width: 0;
+  margin-inline: auto;
+}
+.viewer-scroll .stock-print-crop { width: 100%; }
+
+#sincronizar-anuncios .stock-print-mark b,
+.viewer-scroll .stock-print:has(img[src*="tiny-anuncios/"]) .stock-print-mark b {
+  border-radius: .25rem;
+}
+
+.tiny-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 10px 14px;
+  margin-block-end: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--tint);
+  font-size: .92rem;
+}
+.tiny-shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--tiny-brand);
+  border-radius: 8px;
+  background: var(--paper);
+  font-weight: 650;
+  text-decoration: none;
+}
+.guide-page .tiny-shortcuts a:is(:hover, :focus-visible) {
+  background: var(--tiny-brand);
+  color: #fff;
+}
+
+body.guide-page.tiny-page {
+  --stage-ink: var(--tiny-brand);
+  --stage-bg: #e8f0ff;
+}
+
+.tiny-page .tutorial-steps .step > summary::after {
+  border-color: var(--stage-ink);
+}

@@ -29,7 +29,10 @@ const tutorialMain = document.querySelector(".tutorial-main");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 backToTop.addEventListener("click", () => {
   tutorialMain.focus({ preventScroll: true });
-  window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "instant" : "smooth" });
+  window.scrollTo({
+    top: 0,
+    behavior: reducedMotion.matches ? "instant" : "smooth",
+  });
 });
 
 const indexLinks = new Map();
@@ -60,7 +63,9 @@ for (const step of tutorialSteps) {
   const link = document.createElement("a");
   link.href = "#" + body.id;
   const label = summary.cloneNode(true);
-  label.querySelectorAll(".step-number, [aria-hidden=true]").forEach((element) => element.remove());
+  label
+    .querySelectorAll(".step-number, [aria-hidden=true]")
+    .forEach((element) => element.remove());
   link.textContent = label.textContent.trim();
   item.append(link);
   indexList.append(item);
@@ -75,10 +80,10 @@ function updateReadingPosition() {
   const position = Math.max(0, window.scrollY);
   const fraction = scrollLimit > 0 ? Math.min(1, position / scrollLimit) : 0;
   progressFill.style.transform = "scaleX(" + fraction + ")";
-  backToTop.hidden = position < Math.max(viewport * .75, 360);
+  backToTop.hidden = position < Math.max(viewport * 0.75, 360);
 
   // Highlight the open topic when its panel is in the reading area.
-  const readingLine = viewport * .66;
+  const readingLine = viewport * 0.66;
   let activeLink;
   for (const [step, link] of indexLinks) {
     if (!step.open) continue;
@@ -93,7 +98,8 @@ function updateReadingPosition() {
 }
 
 function queueReadingUpdate() {
-  if (readingFrame === undefined) readingFrame = requestAnimationFrame(updateReadingPosition);
+  if (readingFrame === undefined)
+    readingFrame = requestAnimationFrame(updateReadingPosition);
 }
 
 function revealLinkedStep() {
@@ -115,53 +121,55 @@ function placeIndex() {
 desktopIndex.addEventListener("change", placeIndex);
 window.addEventListener("scroll", queueReadingUpdate, { passive: true });
 window.addEventListener("resize", queueReadingUpdate, { passive: true });
-if ("ResizeObserver" in window) new ResizeObserver(queueReadingUpdate).observe(tutorialMain);
+if ("ResizeObserver" in window)
+  new ResizeObserver(queueReadingUpdate).observe(tutorialMain);
 window.addEventListener("hashchange", revealLinkedStep);
-index.addEventListener("click", (event) => {
-  const link = event.target.closest("a");
-  if (!link) return;
+document.addEventListener("click", (event) => {
+  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest('a[href^="#"]:not([target]):not([download])');
+  if (!link?.hash) return;
   const target = document.getElementById(link.hash.slice(1));
-  if (target) target.closest("details.step").open = true;
+  const step = target?.closest("details.step");
+  if (step) step.open = true;
 });
 placeIndex();
-revealLinkedStep();
+let restored = false;
 queueReadingUpdate();
 
-const storedFavoritesKey = "barganhamix:favorites";
-function readStoredFavorites() {
+const readingKey = "guia:leitura:" + location.pathname;
+window.addEventListener("pagehide", () => {
   try {
-    const saved = JSON.parse(localStorage.getItem(storedFavoritesKey) || "[]");
-    return Array.isArray(saved) ? saved : [];
-  } catch {
-    return [];
-  }
+    const opened = tutorialSteps
+      .filter((s) => s.open)
+      .map((s) => s.querySelector(".step-body").id);
+    sessionStorage.setItem(
+      readingKey,
+      JSON.stringify({ opened, position: scrollY, hash: location.hash }),
+    );
+  } catch {}
+});
+if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(readingKey));
+    if (saved?.hash === location.hash && Array.isArray(saved.opened)) {
+      for (const step of tutorialSteps)
+        step.open = saved.opened.includes(step.querySelector(".step-body").id);
+      restored = true;
+      const abort = new AbortController();
+      const stop = () => abort.abort();
+      for (const type of ["wheel","pointerdown","keydown","touchstart","hashchange"])
+        window.addEventListener(type, stop, {signal:abort.signal, once:true});
+      window.addEventListener("pageshow", () => {
+        const restore = () => {
+          if (!abort.signal.aborted && location.hash === saved.hash)
+            window.scrollTo({ top: saved.position, behavior: "instant" });
+        };
+        requestAnimationFrame(restore);
+        // O navegador ainda pode posicionar a âncora na primeira pintura.
+        setTimeout(() => {restore();stop()},180);
+      }, { once:true });
+    }
+  } catch {}
 }
 
-// Favorites saved through the old picker can be deselected on their original tab.
-for (const step of tutorialSteps) {
-  const body = step.querySelector(".step-body[id]");
-  if (!body) continue;
-  const href = "pedidos.html#" + body.id;
-  if (!readStoredFavorites().includes(href)) continue;
-  const summary = step.querySelector("summary");
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "tutorial-favorite";
-  button.textContent = "★";
-  button.setAttribute("aria-label", "Remover dos favoritos: " + summary.textContent.trim());
-  button.addEventListener("click", () => {
-    try {
-      localStorage.setItem(storedFavoritesKey, JSON.stringify(readStoredFavorites().filter((saved) => saved !== href)));
-      summary.focus();
-      button.remove();
-      step.classList.remove("has-tutorial-favorite");
-    } catch {
-      button.setAttribute("aria-label", "Não foi possível remover o favorito. Tente novamente.");
-    }
-  });
-  step.classList.add("has-tutorial-favorite");
-  const row = document.createElement("div");
-  row.className = "tutorial-favorite-row";
-  step.before(row);
-  row.append(step, button);
-}
+if(!restored) revealLinkedStep();

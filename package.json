@@ -2,13 +2,23 @@
   "name": "guia-barganhamix",
   "private": true,
   "scripts": {
-    "build:pedidos-imagens": "esbuild pedidos-imagens.jsx --bundle --format=iife --platform=browser --target=es2020 --jsx=automatic --minify --legal-comments=inline --outfile=pedidos-imagens.js"
+    "build:pedidos-imagens": "esbuild pedidos-imagens.jsx --bundle --format=iife --platform=browser --target=es2020 --jsx=automatic --minify --legal-comments=inline --outfile=pedidos-imagens.js",
+    "build:css": "tailwindcss -i pedidos.tailwind.css -o pedidos.css",
+    "build": "npm run build:css && node build.mjs",
+    "test": "node teste.mjs",
+    "dev": "node preview.cjs ."
   },
   "dependencies": {
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "esbuild": "0.28.2"
+    "@tailwindcss/cli": "^4.3.5",
+    "axe-core": "^4.14.1",
+    "esbuild": "0.28.2",
+    "parse5": "^8.1.1",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5"
   }
 }
